@@ -62,11 +62,12 @@ export default function AdminPanel() {
       {/* Sidebar */}
       <aside className={`sidebar ${sidebarOpen ? 'open' : ''}`}>
         <div className="sidebar-header">
-          <Link to="/" className="sidebar-brand" style={{ textDecoration: 'none', color: 'inherit' }}>
-            <div className="brand-mark">
-              <Cross size={20} />
-            </div>
-            Admin Panel
+          <Link to="/" className="sidebar-brand" style={{ textDecoration: 'none' }}>
+            <img
+              src="https://rdvmedical.ma/assets/imgs/logo blue.png"
+              alt="RendezMed"
+              style={{ height: '38px', width: 'auto', objectFit: 'contain' }}
+            />
           </Link>
         </div>
 

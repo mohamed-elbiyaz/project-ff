@@ -54,8 +54,11 @@ export default function RegisterPage() {
       <div className="auth-hero">
         <div className="hero-content">
           <Link to="/" className="hero-brand" style={{ textDecoration: 'none', color: 'inherit' }}>
-            <div className="logo-mark"><Cross size={28} /></div>
-            <span>RendezMed</span>
+            <img
+              src="https://rdvmedical.ma/assets/imgs/logo blue.png"
+              alt="RendezMed"
+              style={{ height: '44px', width: 'auto', objectFit: 'contain', filter: 'brightness(0) invert(1)' }}
+            />
           </Link>
           <h2>Join our growing<br/>healthcare network.</h2>
           <p>Whether you're a patient looking for care, or a professional providing it, RendezMed is your unified platform.</p>

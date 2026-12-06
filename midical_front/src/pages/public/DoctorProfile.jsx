@@ -1,15 +1,75 @@
-import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
-import { Stethoscope, Cross, MapPin, Star } from 'lucide-react'
+import { useState, useEffect } from 'react'
+import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Stethoscope, Cross, MapPin, Star, Phone, Clock } from 'lucide-react'
+import api from '../../api/axios'
+import { useAuth } from '../../context/AuthContext'
 
 export default function DoctorProfile() {
+  const { id } = useParams()
+  const { user } = useAuth()
   const [tab, setTab] = useState('about')
+  const [doctor, setDoctor] = useState(null)
+  const [loading, setLoading] = useState(true)
   const navigate = useNavigate()
 
+  useEffect(() => {
+    setLoading(true)
+    api.get(`/public/doctors/${id}`)
+      .then(res => {
+        setDoctor(res.data.doctor)
+      })
+      .catch(err => {
+        console.error('Error fetching doctor profile:', err)
+      })
+      .finally(() => {
+        setLoading(false)
+      })
+  }, [id])
+
   const handleBooking = () => {
-    // In a real app, this would check if the user is logged in
-    // For now, redirect to login so they can book from patient dashboard
-    navigate('/login')
+    if (user && user.role?.name === 'patient') {
+      // If logged in as patient, redirect to patient dashboard with state to pre-select this doctor
+      navigate('/patient', { state: { tab: 'book', doctor } })
+    } else {
+      // Otherwise redirect to login
+      navigate('/login')
+    }
+  }
+
+  if (loading) {
+    return (
+      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '60vh', flexDirection: 'column', gap: '1rem' }}>
+        <div style={{
+          width: '40px',
+          height: '40px',
+          border: '4px solid rgba(0,0,0,0.1)',
+          borderTopColor: 'var(--primary, #0076fe)',
+          borderRadius: '50%',
+          animation: 'spin 1s linear infinite'
+        }} className="spinner-loader" />
+        <style>{`
+          @keyframes spin {
+            to { transform: rotate(360deg); }
+          }
+          .spinner-loader {
+            animation: spin 1s linear infinite;
+          }
+        `}</style>
+        <p style={{ color: 'var(--gray-500)' }}>Chargement du profil...</p>
+      </div>
+    )
+  }
+
+  if (!doctor) {
+    return (
+      <div style={{ textAlign: 'center', padding: '5rem 2rem' }}>
+        <h2>Médecin introuvable</h2>
+        <p style={{ color: 'var(--gray-500)', marginTop: '0.5rem' }}>Le profil que vous cherchez n'existe pas ou n'est plus actif.</p>
+        <Link to="/doctors" className="btn-pub-primary" style={{ display: 'inline-block', marginTop: '1.5rem', textDecoration: 'none' }}>
+          Retourner à la recherche
+        </Link>
+      </div>
+    )
   }
 
   return (
@@ -23,14 +83,21 @@ export default function DoctorProfile() {
             <Stethoscope size={48} />
           </div>
           <div className="pub-profile-details">
-            <h1>Dr. Ahmed El Idrissi</h1>
+            <h1>Dr. {doctor.name}</h1>
             <p style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
-              <Cross size={14} /> Cardiologue
+              <Cross size={14} /> {doctor.specialty}
             </p>
-            <p style={{marginTop: '0.5rem', display: 'flex', gap: '1rem', alignItems: 'center'}}>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
-                <MapPin size={14} /> Casablanca | Clinique Al Amal
-              </span>
+            <p style={{marginTop: '0.5rem', display: 'flex', gap: '1rem', alignItems: 'center', flexWrap: 'wrap'}}>
+              {doctor.address && (
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
+                  <MapPin size={14} /> {doctor.address}
+                </span>
+              )}
+              {doctor.phone && (
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
+                  <Phone size={14} /> {doctor.phone}
+                </span>
+              )}
               <span style={{color: '#F59E0B', display: 'inline-flex', alignItems: 'center', gap: '0.25rem'}}>
                 <Star size={14} style={{ fill: '#F59E0B', stroke: '#F59E0B' }} /> 4.8
               </span>
@@ -49,22 +116,32 @@ export default function DoctorProfile() {
           {tab === 'about' && (
             <div className="pub-content-card">
               <h3>À propos</h3>
-              <p>
-                Ancien médecin spécialiste de l'Hôpital Militaire, expert en cardiologie interventionnelle. 
-                Offre des consultations pour le suivi régulier et les urgences cardiaques.
+              <p style={{ whiteSpace: 'pre-wrap', lineHeight: '1.6' }}>
+                {doctor.bio || `Dr. ${doctor.name} est un spécialiste en ${doctor.specialty} engagé à fournir d'excellents soins de santé à ses patients.`}
               </p>
               
-              <h3 style={{marginTop: '2rem'}}>Horaires</h3>
-              <p>Lundi - Vendredi: 9h - 17h</p>
+              <h3 style={{marginTop: '2rem'}}>Horaires de consultation</h3>
+              {doctor.available_from && doctor.available_to ? (
+                <p style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                  <Clock size={16} /> Lundi - Vendredi: {doctor.available_from.substring(0, 5)} - {doctor.available_to.substring(0, 5)}
+                </p>
+              ) : (
+                <p>Horaires non configurés.</p>
+              )}
             </div>
           )}
 
           {tab === 'schedule' && (
             <div className="pub-content-card">
-              <h3>Horaires</h3>
-              <p>Lundi - Vendredi: 9h - 17h</p>
-              <p>Samedi: 9h - 13h</p>
-              <p>Dimanche: Fermé</p>
+              <h3>Horaires détaillés</h3>
+              {doctor.available_from && doctor.available_to ? (
+                <>
+                  <p>Lundi - Vendredi: {doctor.available_from.substring(0, 5)} - {doctor.available_to.substring(0, 5)}</p>
+                  <p>Samedi - Dimanche: Fermé</p>
+                </>
+              ) : (
+                <p>Non disponible pour le moment.</p>
+              )}
             </div>
           )}
         </div>
@@ -74,45 +151,24 @@ export default function DoctorProfile() {
           <div className="pub-content-card booking-widget">
             <h3>Prendre Rendez-vous</h3>
             
-            <div className="booking-calendar" style={{marginTop: '1.5rem'}}>
-              <div className="booking-day header">Lu</div>
-              <div className="booking-day header">Ma</div>
-              <div className="booking-day header">Me</div>
-              <div className="booking-day header">Je</div>
-              <div className="booking-day header">Ve</div>
-              <div className="booking-day header">Sa</div>
-              <div className="booking-day header">Di</div>
-              
-              <div className="booking-day disabled">1</div>
-              <div className="booking-day disabled">2</div>
-              <div className="booking-day disabled">3</div>
-              <div className="booking-day disabled">4</div>
-              <div className="booking-day disabled">5</div>
-              <div className="booking-day disabled">6</div>
-              <div className="booking-day disabled">7</div>
-              
-              <div className="booking-day">8</div>
-              <div className="booking-day active">9</div>
-              <div className="booking-day">10</div>
-              <div className="booking-day">11</div>
-              <div className="booking-day">12</div>
-              <div className="booking-day">13</div>
-              <div className="booking-day disabled">14</div>
-              
-              <div className="booking-day">15</div>
-              <div className="booking-day">16</div>
-              <div className="booking-day">17</div>
-              <div className="booking-day">18</div>
-              <div className="booking-day">19</div>
-              <div className="booking-day">20</div>
-              <div className="booking-day disabled">21</div>
+            <div style={{ margin: '1rem 0', padding: '0.75rem', background: 'var(--surface-hover)', borderRadius: '8px', border: '1px solid var(--border)' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
+                <span style={{ color: 'var(--text-light)' }}>Tarif de consultation:</span>
+                <strong style={{ color: 'var(--primary)' }}>{doctor.consultation_fee ? `${doctor.consultation_fee} MAD` : '—'}</strong>
+              </div>
+              {doctor.available_from && (
+                <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                  <span style={{ color: 'var(--text-light)' }}>Disponibilité:</span>
+                  <span>{doctor.available_from.substring(0, 5)} - {doctor.available_to.substring(0, 5)}</span>
+                </div>
+              )}
             </div>
             
             <button className="btn-pub-primary" style={{width: '100%', padding: '0.8rem'}} onClick={handleBooking}>
-              Réserver (via compte)
+              Réserver une consultation
             </button>
-            <p style={{fontSize: '0.8rem', color: 'var(--pub-text-light)', marginTop: '0.5rem'}}>
-              Vous devez être connecté pour réserver.
+            <p style={{fontSize: '0.8rem', color: 'var(--pub-text-light)', marginTop: '0.5rem', textAlign: 'center'}}>
+              {user ? 'Vous serez redirigé(e) vers votre espace patient pour planifier le rendez-vous.' : 'Vous devez être connecté(e) pour réserver.'}
             </p>
           </div>
         </div>

@@ -37,8 +37,11 @@ export default function LoginPage() {
       <div className="auth-hero">
         <div className="hero-content">
           <Link to="/" className="hero-brand" style={{ textDecoration: 'none', color: 'inherit' }}>
-            <div className="logo-mark"><Cross size={28} /></div>
-            <span>RendezMed</span>
+            <img
+              src="https://rdvmedical.ma/assets/imgs/logo blue.png"
+              alt="RendezMed"
+              style={{ height: '44px', width: 'auto', objectFit: 'contain', filter: 'brightness(0) invert(1)' }}
+            />
           </Link>
           <h2>Your health,<br/>our priority.</h2>
           <p>Connect with top doctors, book home‑care visits, and manage your lab tests — all in one place.</p>

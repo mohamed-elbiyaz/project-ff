@@ -1,7 +1,18 @@
-import { Link } from 'react-router-dom'
+import { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import { Search, Cross, ArrowRight, CheckCircle } from 'lucide-react'
 
 export default function HomePage() {
+  const navigate = useNavigate()
+  const [searchQuery, setSearchQuery] = useState('')
+  const [searchCity, setSearchCity] = useState('')
+
+  const handleSearch = () => {
+    const params = new URLSearchParams()
+    if (searchQuery.trim()) params.set('q', searchQuery.trim())
+    if (searchCity) params.set('city', searchCity)
+    navigate(`/doctors?${params.toString()}`)
+  }
   const categories = [
     { name: "Tout", path: "/", active: true },
     { name: "Mon Médecin", path: "/doctors" },
@@ -71,9 +82,12 @@ export default function HomePage() {
           <input 
             type="text" 
             className="pub-search-field" 
-            placeholder="Nom, Spécialité (ex: Cardiologue, Généraliste)" 
+            placeholder="Nom, Spécialité (ex: Cardiologue, Généraliste)"
+            value={searchQuery}
+            onChange={e => setSearchQuery(e.target.value)}
+            onKeyDown={e => e.key === 'Enter' && handleSearch()}
           />
-          <select className="pub-search-field">
+          <select className="pub-search-field" value={searchCity} onChange={e => setSearchCity(e.target.value)}>
             <option value="">Tous les villes</option>
             <option value="Casablanca">Casablanca</option>
             <option value="Rabat">Rabat</option>
@@ -81,7 +95,7 @@ export default function HomePage() {
             <option value="Marrakech">Marrakech</option>
             <option value="Fès">Fès</option>
           </select>
-          <button className="pub-search-btn" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}>
+          <button className="pub-search-btn" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }} onClick={handleSearch}>
             <Search size={18} /> Recherche
           </button>
         </div>

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Models\Appointment;
 use App\Models\HomecareRequest;
@@ -127,8 +128,8 @@ class PatientDashboardController extends Controller
     public function myRequests(Request $request)
     {
         $patientId = $request->user()->id;
-        $appointments = Appointment::where('patient_id', $patientId)->get();
-        $homecares = HomecareRequest::where('patient_id', $patientId)->get();
+        $appointments = Appointment::where('patient_id', $patientId)->with('doctor.doctorProfile')->get();
+        $homecares = HomecareRequest::where('patient_id', $patientId)->with(['provider', 'service'])->get();
         $labRequests = LabRequest::where('patient_id', $patientId)->with(['tests.service', 'lab'])->get();
         return response()->json([
             'appointments' => $appointments,

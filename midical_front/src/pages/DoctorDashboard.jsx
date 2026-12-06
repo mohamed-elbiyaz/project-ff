@@ -36,9 +36,19 @@ export default function DoctorDashboard() {
 
   const saveProfile = async (e) => {
     e.preventDefault()
-    await api.post('/doctor/profile', profileForm)
-    setMsg({ type: 'success', text: 'Profile updated successfully!' })
-    load()
+    try {
+      await api.post('/doctor/profile', profileForm)
+      setMsg({ type: 'success', text: 'Profile updated successfully!' })
+      load()
+    } catch (err) {
+      const errors = err?.response?.data?.errors
+      if (errors) {
+        const first = Object.values(errors).flat()[0]
+        setMsg({ type: 'error', text: first })
+      } else {
+        setMsg({ type: 'error', text: err?.response?.data?.message || 'Failed to save profile.' })
+      }
+    }
   }
 
   const navigate = (t) => { setTab(t); setSidebarOpen(false); setMsg(null) }
@@ -51,9 +61,12 @@ export default function DoctorDashboard() {
       <div className={`sidebar-overlay ${sidebarOpen ? 'open' : ''}`} onClick={() => setSidebarOpen(false)} />
       <aside className={`sidebar ${sidebarOpen ? 'open' : ''}`}>
         <div className="sidebar-header">
-          <Link to="/" className="sidebar-brand" style={{ textDecoration: 'none', color: 'inherit' }}>
-            <div className="brand-mark"><Cross size={18} /></div>
-            RendezMed
+          <Link to="/" className="sidebar-brand" style={{ textDecoration: 'none' }}>
+            <img
+              src="https://rdvmedical.ma/assets/imgs/logo blue.png"
+              alt="RendezMed"
+              style={{ height: '38px', width: 'auto', objectFit: 'contain' }}
+            />
           </Link>
         </div>
         <div className="sidebar-section">
@@ -180,22 +193,51 @@ export default function DoctorDashboard() {
               <div className="card-body">
                 <form onSubmit={saveProfile}>
                   <div className="field">
-                    <label>Specialization</label>
-                    <input type="text" placeholder="e.g. Cardiology" value={profileForm.specialization || ''} onChange={e => setProfileForm({ ...profileForm, specialization: e.target.value })} required />
-                  </div>
-                  <div className="field">
-                    <label>Years of Experience</label>
-                    <input type="number" min="0" placeholder="e.g. 10" value={profileForm.experience_years || ''} onChange={e => setProfileForm({ ...profileForm, experience_years: e.target.value })} />
-                  </div>
-                  <div className="field">
-                    <label>Consultation Price (DZD)</label>
-                    <input type="number" min="0" placeholder="e.g. 2000" value={profileForm.consultation_price || ''} onChange={e => setProfileForm({ ...profileForm, consultation_price: e.target.value })} />
+                    <label>Specialization <span style={{color:'red'}}>*</span></label>
+                    <input
+                      type="text"
+                      placeholder="e.g. Cardiology"
+                      value={profileForm.specialty || ''}
+                      onChange={e => setProfileForm({ ...profileForm, specialty: e.target.value })}
+                      required
+                    />
                   </div>
                   <div className="field">
                     <label>Bio</label>
-                    <textarea placeholder="Brief description about yourself…" value={profileForm.bio || ''} onChange={e => setProfileForm({ ...profileForm, bio: e.target.value })} />
+                    <textarea
+                      placeholder="Brief description about yourself…"
+                      value={profileForm.bio || ''}
+                      onChange={e => setProfileForm({ ...profileForm, bio: e.target.value })}
+                    />
                   </div>
-                  <button className="btn-primary"><Save size={16} /> Save Profile</button>
+                  <div className="field">
+                    <label>Consultation Fee (MAD) <span style={{color:'red'}}>*</span></label>
+                    <input
+                      type="number"
+                      min="0"
+                      placeholder="e.g. 300"
+                      value={profileForm.consultation_fee || ''}
+                      onChange={e => setProfileForm({ ...profileForm, consultation_fee: e.target.value })}
+                      required
+                    />
+                  </div>
+                  <div className="field">
+                    <label>Available From (HH:MM)</label>
+                    <input
+                      type="time"
+                      value={profileForm.available_from || ''}
+                      onChange={e => setProfileForm({ ...profileForm, available_from: e.target.value })}
+                    />
+                  </div>
+                  <div className="field">
+                    <label>Available To (HH:MM)</label>
+                    <input
+                      type="time"
+                      value={profileForm.available_to || ''}
+                      onChange={e => setProfileForm({ ...profileForm, available_to: e.target.value })}
+                    />
+                  </div>
+                  <button type="submit" className="btn-primary"><Save size={16} /> Save Profile</button>
                 </form>
               </div>
             </div>

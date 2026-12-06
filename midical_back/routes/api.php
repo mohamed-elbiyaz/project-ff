@@ -15,6 +15,12 @@ use Illuminate\Support\Facades\Route;
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 
+// Public search endpoints (no auth needed)
+Route::get('/public/doctors', [\App\Http\Controllers\Api\PublicController::class, 'searchDoctors']);
+Route::get('/public/doctors/{id}', [\App\Http\Controllers\Api\PublicController::class, 'getDoctorProfile']);
+Route::get('/public/homecares', [\App\Http\Controllers\Api\PublicController::class, 'searchHomecares']);
+Route::get('/public/laboratories', [\App\Http\Controllers\Api\PublicController::class, 'searchLaboratories']);
+
 // ── Protected Routes (Requires a valid Sanctum token) ────
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);

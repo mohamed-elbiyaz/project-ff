@@ -78,11 +78,12 @@ export default function LabDashboard() {
       <div className={`sidebar-overlay ${sidebarOpen ? 'open' : ''}`} onClick={() => setSidebarOpen(false)} />
       <aside className={`sidebar ${sidebarOpen ? 'open' : ''}`}>
         <div className="sidebar-header">
-          <Link to="/" className="sidebar-brand" style={{ textDecoration: 'none', color: 'inherit' }}>
-            <div className="brand-mark">
-              <Cross size={20} />
-            </div>
-            RendezMed
+          <Link to="/" className="sidebar-brand" style={{ textDecoration: 'none' }}>
+            <img
+              src="https://rdvmedical.ma/assets/imgs/logo blue.png"
+              alt="RendezMed"
+              style={{ height: '38px', width: 'auto', objectFit: 'contain' }}
+            />
           </Link>
         </div>
         <div className="sidebar-section">
