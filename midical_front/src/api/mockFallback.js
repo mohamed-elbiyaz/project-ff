@@ -206,12 +206,16 @@ export function resolveMockResponse(config) {
   // ── Auth Endpoints (Offline Demo Mode) ──────────────────
   if (method === 'post' && path === '/login') {
     const email = String(body.email || '').trim().toLowerCase()
-    const user = store.users.find((u) => u.email.toLowerCase() === email)
-    if (!user) {
+    const password = String(body.password || '')
+    const account = (store.login_accounts || []).find(
+      (acc) => acc.email.toLowerCase() === email && acc.password === password
+    )
+    if (!account) {
       throw buildError(config, 401, {
-        message: 'Backend unavailable. Try a demo email (e.g. patient@rendezmed.com, doctor@rendezmed.com, admin@rendezmed.com).',
+        message: 'Invalid demo credentials. Use an account from fakeData.json (e.g. patient@demo.test / password123).',
       })
     }
+    const user = account.user
     try {
       localStorage.setItem('mock_user', JSON.stringify(user))
     } catch {
@@ -229,12 +233,19 @@ export function resolveMockResponse(config) {
     const newUser = {
       id: nextId(store.users),
       name: body.name || 'Demo User',
-      email: body.email || `user${Date.now()}@example.com`,
+      email: body.email || `user${Date.now()}@demo.test`,
       phone: body.phone || '',
       address: body.address || '',
       role: { id: ROLE_IDS[roleName] || 3, name: roleName },
     }
     store.users.push(newUser)
+    store.login_accounts = store.login_accounts || []
+    store.login_accounts.push({
+      email: newUser.email,
+      password: String(body.password || 'password123'),
+      role: roleName,
+      user: newUser,
+    })
     try {
       localStorage.setItem('mock_user', JSON.stringify(newUser))
     } catch {
@@ -294,7 +305,7 @@ export function resolveMockResponse(config) {
       notes: body.notes || '',
       patient: currentUser
         ? { id: currentUser.id, name: currentUser.name, email: currentUser.email, phone: currentUser.phone }
-        : { id: 301, name: 'Amine El Mansouri', email: 'patient@rendezmed.com', phone: '+212 661 12 34 56' },
+        : { id: 301, name: 'Patient Demo 1', email: 'patient@demo.test', phone: '+212 600 00 03 01' },
       doctor: doctorObj
         ? {
             id: doctorObj.id,

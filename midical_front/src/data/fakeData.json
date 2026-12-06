@@ -1,13 +1,80 @@
 {
+  "login_accounts": [
+    {
+      "email": "admin@demo.test",
+      "password": "password123",
+      "role": "admin",
+      "user": {
+        "id": 1000,
+        "name": "Admin Demo",
+        "email": "admin@demo.test",
+        "phone": "+212 500 00 00 00",
+        "address": "1 Rue Exemple, Casablanca",
+        "role": { "id": 1, "name": "admin" }
+      }
+    },
+    {
+      "email": "doctor@demo.test",
+      "password": "password123",
+      "role": "doctor",
+      "user": {
+        "id": 4,
+        "name": "Nora Demo",
+        "email": "doctor@demo.test",
+        "phone": "+212 500 00 00 04",
+        "address": "40 Boulevard Exemple, Casablanca",
+        "role": { "id": 2, "name": "doctor" }
+      }
+    },
+    {
+      "email": "patient@demo.test",
+      "password": "password123",
+      "role": "patient",
+      "user": {
+        "id": 301,
+        "name": "Patient Demo 1",
+        "email": "patient@demo.test",
+        "phone": "+212 600 00 03 01",
+        "address": "15 Rue Exemple, Casablanca",
+        "role": { "id": 3, "name": "patient" }
+      }
+    },
+    {
+      "email": "homecare@demo.test",
+      "password": "password123",
+      "role": "homecare",
+      "user": {
+        "id": 201,
+        "name": "Soins Demo Casablanca",
+        "email": "homecare@demo.test",
+        "phone": "+212 600 00 02 01",
+        "address": "Zone Exemple, Casablanca",
+        "role": { "id": 4, "name": "homecare" }
+      }
+    },
+    {
+      "email": "lab@demo.test",
+      "password": "password123",
+      "role": "laboratory",
+      "user": {
+        "id": 101,
+        "name": "Labo Demo Casablanca",
+        "email": "lab@demo.test",
+        "phone": "+212 500 00 01 01",
+        "address": "11 Rue Exemple, Casablanca",
+        "role": { "id": 5, "name": "laboratory" }
+      }
+    }
+  ],
   "doctors": [
     {
       "id": 1,
-      "name": "Jihane Aniba",
-      "phone": "+212 522 48 19 20",
-      "address": "42 Boulevard d'Anfa, Casablanca",
+      "name": "Adam Demo",
+      "phone": "+212 500 00 00 01",
+      "address": "10 Avenue Exemple, Casablanca",
       "city": "Casablanca",
-      "specialty": "Gynécologue Obstétricienne",
-      "bio": "Spécialiste en gynécologie obstétrique, suivi de grossesse, échographie 3D/4D et chirurgie gynécologique avec plus de 12 ans d'expérience.",
+      "specialty": "Gynécologue Obstétricien",
+      "bio": "Profil fictif de démonstration en gynécologie obstétrique, suivi médical et échographie.",
       "consultation_fee": 350,
       "available_from": "09:00:00",
       "available_to": "17:30:00",
@@ -15,12 +82,12 @@
     },
     {
       "id": 2,
-      "name": "Abdellatif Janane",
-      "phone": "+212 537 77 45 10",
-      "address": "18 Avenue Fal Ould Oumeir, Agdal, Rabat",
+      "name": "Sami Demo",
+      "phone": "+212 500 00 00 02",
+      "address": "20 Avenue Exemple, Rabat",
       "city": "Rabat",
       "specialty": "Urologue",
-      "bio": "Professeur en chirurgie urologique et andrologie. Prise en charge des pathologies rénales, prostatiques et chirurgie mini-invasive.",
+      "bio": "Profil fictif de démonstration en urologie et consultations spécialisées.",
       "consultation_fee": 400,
       "available_from": "08:30:00",
       "available_to": "16:30:00",
@@ -28,12 +95,12 @@
     },
     {
       "id": 3,
-      "name": "Khadija Lazrak",
-      "phone": "+212 522 39 81 04",
-      "address": "105 Boulevard Massira Al Khadra, Maârif, Casablanca",
+      "name": "Lina Demo",
+      "phone": "+212 500 00 00 03",
+      "address": "30 Rue Exemple, Casablanca",
       "city": "Casablanca",
       "specialty": "Dermatologue",
-      "bio": "Dermatologue et vénérologue diplômée. Soins dermatologiques médicaux, pédiatriques, laser dermatologique et médecine esthétique.",
+      "bio": "Profil fictif de démonstration en dermatologie médicale et soins cutanés.",
       "consultation_fee": 300,
       "available_from": "09:00:00",
       "available_to": "18:00:00",
@@ -41,12 +108,12 @@
     },
     {
       "id": 4,
-      "name": "Youssef Benali",
-      "phone": "+212 522 25 63 90",
-      "address": "24 Rue Jean Jaurès, Gautier, Casablanca",
+      "name": "Nora Demo",
+      "phone": "+212 500 00 00 04",
+      "address": "40 Boulevard Exemple, Casablanca",
       "city": "Casablanca",
       "specialty": "Cardiologue",
-      "bio": "Cardiologue interventionnel et échocardiographiste. Bilan cardiaque complet, ECG, Holter tensionnel et suivi de l'hypertension artérielle.",
+      "bio": "Profil fictif de démonstration en cardiologie, bilan cardiaque complet et ECG.",
       "consultation_fee": 400,
       "available_from": "08:30:00",
       "available_to": "17:00:00",
@@ -54,12 +121,12 @@
     },
     {
       "id": 5,
-      "name": "Salma El Fassi",
-      "phone": "+212 537 68 22 14",
-      "address": "12 Avenue Mehdi Ben Barka, Souissi, Rabat",
+      "name": "Hiba Demo",
+      "phone": "+212 500 00 00 05",
+      "address": "50 Avenue Exemple, Rabat",
       "city": "Rabat",
       "specialty": "Pédiatre",
-      "bio": "Pédiatre et néonatologue dédiée au suivi du nourrisson, de l'enfant et de l'adolescent. Vaccination, nutrition infantile et urgences pédiatriques.",
+      "bio": "Profil fictif de démonstration en pédiatrie, suivi du nourrisson et vaccination.",
       "consultation_fee": 300,
       "available_from": "09:00:00",
       "available_to": "17:30:00",
@@ -67,12 +134,12 @@
     },
     {
       "id": 6,
-      "name": "Karim Tazi",
-      "phone": "+212 539 94 11 82",
-      "address": "56 Boulevard Pasteur, Tanger",
+      "name": "Tarik Demo",
+      "phone": "+212 500 00 00 06",
+      "address": "60 Boulevard Exemple, Tanger",
       "city": "Tanger",
       "specialty": "Médecin Généraliste",
-      "bio": "Médecin généraliste et médecin de famille. Consultations générales, suivi des maladies chroniques (diabète, HTA) et bilans préventifs.",
+      "bio": "Profil fictif de démonstration en médecine générale et bilans préventifs.",
       "consultation_fee": 200,
       "available_from": "08:00:00",
       "available_to": "18:30:00",
@@ -80,12 +147,12 @@
     },
     {
       "id": 7,
-      "name": "Nadia Berrada",
-      "phone": "+212 524 43 72 55",
-      "address": "89 Avenue Mohammed V, Guéliz, Marrakech",
+      "name": "Maya Demo",
+      "phone": "+212 500 00 00 07",
+      "address": "70 Avenue Exemple, Marrakech",
       "city": "Marrakech",
       "specialty": "Cardiologue",
-      "bio": "Spécialiste en cardiologie clinique et épreuve d'effort. Prévention cardiovasculaire et prise en charge des troubles du rythme cardiaque.",
+      "bio": "Profil fictif de démonstration en cardiologie clinique et prévention cardiovasculaire.",
       "consultation_fee": 350,
       "available_from": "09:00:00",
       "available_to": "16:30:00",
@@ -93,12 +160,12 @@
     },
     {
       "id": 8,
-      "name": "Omar Chraibi",
-      "phone": "+212 535 62 30 48",
-      "address": "31 Avenue Hassan II, Ville Nouvelle, Fès",
+      "name": "Rami Demo",
+      "phone": "+212 500 00 00 08",
+      "address": "80 Avenue Exemple, Fès",
       "city": "Fès",
       "specialty": "Médecin Généraliste",
-      "bio": "Médecin généraliste expérimenté en médecine interne et suivi familial. Écoute attentive, certificats médicaux et orientation spécialisée.",
+      "bio": "Profil fictif de démonstration en médecine générale et suivi familial.",
       "consultation_fee": 200,
       "available_from": "08:30:00",
       "available_to": "17:00:00",
@@ -106,12 +173,12 @@
     },
     {
       "id": 9,
-      "name": "Amina Alaoui",
-      "phone": "+212 539 32 58 91",
-      "address": "14 Avenue Mohammed VI, Malabata, Tanger",
+      "name": "Ines Demo",
+      "phone": "+212 500 00 00 09",
+      "address": "90 Rue Exemple, Tanger",
       "city": "Tanger",
       "specialty": "Pédiatre",
-      "bio": "Pédiatre spécialisée en allergologie et pneumologie pédiatrique. Suivi complet de croissance et prise en charge de l'asthme infantile.",
+      "bio": "Profil fictif de démonstration en pédiatrie et suivi de croissance.",
       "consultation_fee": 300,
       "available_from": "09:00:00",
       "available_to": "17:00:00",
@@ -119,12 +186,12 @@
     },
     {
       "id": 10,
-      "name": "Mehdi Kettani",
-      "phone": "+212 524 44 90 13",
-      "address": "7 Rue de la Liberté, Guéliz, Marrakech",
+      "name": "Ziad Demo",
+      "phone": "+212 500 00 00 10",
+      "address": "100 Rue Exemple, Marrakech",
       "city": "Marrakech",
       "specialty": "Dermatologue",
-      "bio": "Dermatologue spécialisé dans le traitement de l'acné, eczéma, psoriasis, dépistage des grains de beauté et soins capillaires.",
+      "bio": "Profil fictif de démonstration en dermatologie générale et dépistage cutané.",
       "consultation_fee": 320,
       "available_from": "09:30:00",
       "available_to": "18:00:00",
@@ -132,12 +199,12 @@
     },
     {
       "id": 11,
-      "name": "Hicham Bennani",
-      "phone": "+212 535 93 14 67",
-      "address": "64 Boulevard des FAR, Fès",
+      "name": "Bilal Demo",
+      "phone": "+212 500 00 00 11",
+      "address": "110 Boulevard Exemple, Fès",
       "city": "Fès",
       "specialty": "Cardiologue",
-      "bio": "Cardiologue diplômé de la faculté de médecine de Fès. Échographie cardiaque Doppler, suivi post-infarctus et cardiologie du sport.",
+      "bio": "Profil fictif de démonstration en échocardiographie et suivi cardiaque.",
       "consultation_fee": 350,
       "available_from": "08:30:00",
       "available_to": "16:30:00",
@@ -145,12 +212,12 @@
     },
     {
       "id": 12,
-      "name": "Sanae Idrissi",
-      "phone": "+212 537 70 88 21",
-      "address": "29 Avenue Allal Ben Abdellah, Hassan, Rabat",
+      "name": "Dina Demo",
+      "phone": "+212 500 00 00 12",
+      "address": "120 Avenue Exemple, Rabat",
       "city": "Rabat",
       "specialty": "Médecin Généraliste",
-      "bio": "Médecine générale, diététique médicale et suivi des patients âgés. Consultations sur rendez-vous au cabinet ou en téléconsultation.",
+      "bio": "Profil fictif de démonstration en médecine générale et téléconsultation.",
       "consultation_fee": 200,
       "available_from": "08:30:00",
       "available_to": "18:00:00",
@@ -160,98 +227,98 @@
   "laboratories": [
     {
       "id": 101,
-      "name": "Laboratoire Central d'Analyses Anfa",
-      "phone": "+212 522 27 40 15",
-      "address": "78 Boulevard d'Anfa, Casablanca",
+      "name": "Labo Demo Casablanca",
+      "phone": "+212 500 00 01 01",
+      "address": "11 Rue Exemple, Casablanca",
       "city": "Casablanca",
-      "description": "Laboratoire de biologie médicale accrédité : biochimie, hématologie, hormonologie, sérologie et prélèvements à domicile avec résultats en ligne en 24h."
+      "description": "Laboratoire fictif de démonstration : biochimie, hématologie, hormonologie et résultats en ligne."
     },
     {
       "id": 102,
-      "name": "Laboratoire BioMed Agdal",
-      "phone": "+212 537 67 12 90",
-      "address": "33 Avenue de France, Agdal, Rabat",
+      "name": "Labo Demo Rabat",
+      "phone": "+212 500 00 01 02",
+      "address": "22 Avenue Exemple, Rabat",
       "city": "Rabat",
-      "description": "Analyses médicales générales et spécialisées, biologie moléculaire (PCR), bilans pré-opératoires et suivi de grossesse."
+      "description": "Laboratoire fictif de démonstration : analyses médicales générales, bilans pré-opératoires et biologie moléculaire."
     },
     {
       "id": 103,
-      "name": "Laboratoire du Détroit",
-      "phone": "+212 539 94 55 30",
-      "address": "21 Boulevard Mohammed V, Tanger",
+      "name": "Labo Demo Tanger",
+      "phone": "+212 500 00 01 03",
+      "address": "33 Boulevard Exemple, Tanger",
       "city": "Tanger",
-      "description": "Plateau technique automatisé de dernière génération pour bilans sanguins, bactériologie, parasitologie et tests d'allergie."
+      "description": "Laboratoire fictif de démonstration : bilans sanguins, bactériologie et tests d'allergie."
     },
     {
       "id": 104,
-      "name": "Laboratoire Atlas Biologie",
-      "phone": "+212 524 43 18 76",
-      "address": "45 Boulevard Zerktouni, Guéliz, Marrakech",
+      "name": "Labo Demo Marrakech",
+      "phone": "+212 500 00 01 04",
+      "address": "44 Boulevard Exemple, Marrakech",
       "city": "Marrakech",
-      "description": "Bilans de santé complets, dosages vitaminiques, marqueurs cardiaques et prélèvements sans rendez-vous dès 7h30."
+      "description": "Laboratoire fictif de démonstration : bilans de santé complets, dosages vitaminiques et prélèvements sans rendez-vous."
     },
     {
       "id": 105,
-      "name": "Laboratoire Al Quaraouiyine",
-      "phone": "+212 535 65 29 44",
-      "address": "16 Avenue des Forces Armées Royales, Fès",
+      "name": "Labo Demo Fès",
+      "phone": "+212 500 00 01 05",
+      "address": "55 Avenue Exemple, Fès",
       "city": "Fès",
-      "description": "Analyses d'hématologie, hémostase, immunologie et microbiologie avec service d'urgence biologique et transmission sécurisée."
+      "description": "Laboratoire fictif de démonstration : hématologie, hémostase, immunologie et microbiologie."
     },
     {
       "id": 106,
-      "name": "Laboratoire Pasteur Diagnostic",
-      "phone": "+212 522 98 34 60",
-      "address": "112 Boulevard Abdelmoumen, Casablanca",
+      "name": "Labo BioTest Demo",
+      "phone": "+212 500 00 01 06",
+      "address": "66 Boulevard Exemple, Casablanca",
       "city": "Casablanca",
-      "description": "Centre d'analyses médicales spécialisé en endocrinologie, fertilité, bilans lipidiques et dépistage métabolique."
+      "description": "Laboratoire fictif de démonstration spécialisé en endocrinologie et bilans métaboliques."
     }
   ],
   "homecares": [
     {
       "id": 201,
-      "name": "SantéDomicile Maroc",
-      "phone": "+212 661 45 78 90",
-      "address": "Quartier Maârif, Casablanca",
+      "name": "Soins Demo Casablanca",
+      "phone": "+212 600 00 02 01",
+      "address": "Zone Exemple, Casablanca",
       "city": "Casablanca",
-      "service_area": "Casablanca et Mohammedia",
-      "description": "Équipe d'infirmiers diplômés d'État disponibles 7j/7 pour pansements post-opératoires, injections, perfusions et surveillance médicale à domicile."
+      "service_area": "Casablanca",
+      "description": "Prestataire fictif de démonstration : pansements post-opératoires, injections, perfusions et surveillance à domicile."
     },
     {
       "id": 202,
-      "name": "Infirmier Express Rabat",
-      "phone": "+212 662 88 13 42",
-      "address": "Agdal & Hay Riad, Rabat",
+      "name": "Soins Demo Rabat",
+      "phone": "+212 600 00 02 02",
+      "address": "Zone Exemple, Rabat",
       "city": "Rabat",
-      "service_area": "Rabat, Salé et Témara",
-      "description": "Soins infirmiers rapides à domicile, prise de tension et glycémie, soins de plaies chroniques et accompagnement des seniors."
+      "service_area": "Rabat et environs",
+      "description": "Prestataire fictif de démonstration : soins infirmiers rapides à domicile, prise de tension et suivi glycémique."
     },
     {
       "id": 203,
-      "name": "Kiné & Soins Nord",
-      "phone": "+212 663 19 54 27",
-      "address": "Centre-ville & Malabata, Tanger",
+      "name": "Soins Demo Tanger",
+      "phone": "+212 600 00 02 03",
+      "address": "Zone Exemple, Tanger",
       "city": "Tanger",
-      "service_area": "Tanger et environs",
-      "description": "Kinésithérapie respiratoire et motrice à domicile, rééducation post-traumatique et soins infirmiers généraux."
+      "service_area": "Tanger",
+      "description": "Prestataire fictif de démonstration : kinésithérapie à domicile, rééducation et soins infirmiers."
     },
     {
       "id": 204,
-      "name": "Assistance Médicale Menara",
-      "phone": "+212 664 72 31 08",
-      "address": "Guéliz & Hivernage, Marrakech",
+      "name": "Soins Demo Marrakech",
+      "phone": "+212 600 00 02 04",
+      "address": "Zone Exemple, Marrakech",
       "city": "Marrakech",
       "service_area": "Marrakech",
-      "description": "Garde malade qualifiée, suivi post-hospitalisation, perfusion à domicile et prélèvements sanguins en coordination avec les laboratoires."
+      "description": "Prestataire fictif de démonstration : suivi post-hospitalisation, perfusion et garde malade."
     },
     {
       "id": 205,
-      "name": "Saïss Soins à Domicile",
-      "phone": "+212 665 34 69 11",
-      "address": "Ville Nouvelle, Fès",
+      "name": "Soins Demo Fès",
+      "phone": "+212 600 00 02 05",
+      "address": "Zone Exemple, Fès",
       "city": "Fès",
-      "service_area": "Fès et Meknès",
-      "description": "Soins infirmiers courants et techniques, changement de sondes, injections sous-cutanées/intramusculaires et suivi diabétique à domicile."
+      "service_area": "Fès",
+      "description": "Prestataire fictif de démonstration : soins infirmiers courants, injections et suivi à domicile."
     }
   ],
   "services": [
@@ -363,58 +430,58 @@
   "users": [
     {
       "id": 1000,
-      "name": "Admin RendezMed",
-      "email": "admin@rendezmed.com",
-      "phone": "+212 522 00 00 01",
-      "address": "Casablanca, Maroc",
+      "name": "Admin Demo",
+      "email": "admin@demo.test",
+      "phone": "+212 500 00 00 00",
+      "address": "1 Rue Exemple, Casablanca",
       "role": { "id": 1, "name": "admin" }
     },
     {
       "id": 4,
-      "name": "Dr. Youssef Benali",
-      "email": "doctor@rendezmed.com",
-      "phone": "+212 522 25 63 90",
-      "address": "24 Rue Jean Jaurès, Gautier, Casablanca",
+      "name": "Nora Demo",
+      "email": "doctor@demo.test",
+      "phone": "+212 500 00 00 04",
+      "address": "40 Boulevard Exemple, Casablanca",
       "role": { "id": 2, "name": "doctor" }
     },
     {
       "id": 301,
-      "name": "Amine El Mansouri",
-      "email": "patient@rendezmed.com",
-      "phone": "+212 661 12 34 56",
-      "address": "15 Rue Sebta, Maârif, Casablanca",
+      "name": "Patient Demo 1",
+      "email": "patient@demo.test",
+      "phone": "+212 600 00 03 01",
+      "address": "15 Rue Exemple, Casablanca",
       "role": { "id": 3, "name": "patient" }
     },
     {
       "id": 201,
-      "name": "SantéDomicile Maroc",
-      "email": "homecare@rendezmed.com",
-      "phone": "+212 661 45 78 90",
-      "address": "Quartier Maârif, Casablanca",
+      "name": "Soins Demo Casablanca",
+      "email": "homecare@demo.test",
+      "phone": "+212 600 00 02 01",
+      "address": "Zone Exemple, Casablanca",
       "role": { "id": 4, "name": "homecare" }
     },
     {
       "id": 101,
-      "name": "Laboratoire Central d'Analyses Anfa",
-      "email": "lab@rendezmed.com",
-      "phone": "+212 522 27 40 15",
-      "address": "78 Boulevard d'Anfa, Casablanca",
+      "name": "Labo Demo Casablanca",
+      "email": "lab@demo.test",
+      "phone": "+212 500 00 01 01",
+      "address": "11 Rue Exemple, Casablanca",
       "role": { "id": 5, "name": "laboratory" }
     },
     {
       "id": 302,
-      "name": "Fatima Zahra Ouali",
-      "email": "fatima@example.com",
-      "phone": "+212 662 98 76 54",
-      "address": "Agdal, Rabat",
+      "name": "Patient Demo 2",
+      "email": "patient2@demo.test",
+      "phone": "+212 600 00 03 02",
+      "address": "25 Rue Exemple, Rabat",
       "role": { "id": 3, "name": "patient" }
     },
     {
       "id": 1,
-      "name": "Dr. Jihane Aniba",
-      "email": "j.aniba@rendezmed.com",
-      "phone": "+212 522 48 19 20",
-      "address": "42 Boulevard d'Anfa, Casablanca",
+      "name": "Adam Demo",
+      "email": "doctor2@demo.test",
+      "phone": "+212 500 00 00 01",
+      "address": "10 Avenue Exemple, Casablanca",
       "role": { "id": 2, "name": "doctor" }
     }
   ],
@@ -426,21 +493,21 @@
       "appointment_date": "2026-12-10",
       "appointment_time": "10:30:00",
       "status": "confirmed",
-      "notes": "Bilan cardiologique annuel et contrôle de la tension.",
+      "notes": "Bilan cardiologique annuel de démonstration.",
       "patient": {
         "id": 301,
-        "name": "Amine El Mansouri",
-        "email": "patient@rendezmed.com",
-        "phone": "+212 661 12 34 56"
+        "name": "Patient Demo 1",
+        "email": "patient@demo.test",
+        "phone": "+212 600 00 03 01"
       },
       "doctor": {
         "id": 4,
-        "name": "Youssef Benali",
-        "address": "24 Rue Jean Jaurès, Gautier, Casablanca",
-        "phone": "+212 522 25 63 90",
+        "name": "Nora Demo",
+        "address": "40 Boulevard Exemple, Casablanca",
+        "phone": "+212 500 00 00 04",
         "doctor_profile": {
           "specialty": "Cardiologue",
-          "bio": "Cardiologue interventionnel et échocardiographiste.",
+          "bio": "Profil fictif de démonstration en cardiologie, bilan cardiaque complet et ECG.",
           "consultation_fee": 400,
           "available_from": "08:30:00",
           "available_to": "17:00:00"
@@ -454,21 +521,21 @@
       "appointment_date": "2026-12-12",
       "appointment_time": "14:00:00",
       "status": "pending",
-      "notes": "Palpitations occasionnelles lors d'efforts modérés.",
+      "notes": "Consultation de contrôle de démonstration.",
       "patient": {
         "id": 302,
-        "name": "Fatima Zahra Ouali",
-        "email": "fatima@example.com",
-        "phone": "+212 662 98 76 54"
+        "name": "Patient Demo 2",
+        "email": "patient2@demo.test",
+        "phone": "+212 600 00 03 02"
       },
       "doctor": {
         "id": 4,
-        "name": "Youssef Benali",
-        "address": "24 Rue Jean Jaurès, Gautier, Casablanca",
-        "phone": "+212 522 25 63 90",
+        "name": "Nora Demo",
+        "address": "40 Boulevard Exemple, Casablanca",
+        "phone": "+212 500 00 00 04",
         "doctor_profile": {
           "specialty": "Cardiologue",
-          "bio": "Cardiologue interventionnel et échocardiographiste.",
+          "bio": "Profil fictif de démonstration en cardiologie, bilan cardiaque complet et ECG.",
           "consultation_fee": 400,
           "available_from": "08:30:00",
           "available_to": "17:00:00"
@@ -482,21 +549,21 @@
       "appointment_date": "2026-12-15",
       "appointment_time": "11:00:00",
       "status": "pending",
-      "notes": "Consultation dermatologique de contrôle.",
+      "notes": "Consultation dermatologique de démonstration.",
       "patient": {
         "id": 301,
-        "name": "Amine El Mansouri",
-        "email": "patient@rendezmed.com",
-        "phone": "+212 661 12 34 56"
+        "name": "Patient Demo 1",
+        "email": "patient@demo.test",
+        "phone": "+212 600 00 03 01"
       },
       "doctor": {
         "id": 3,
-        "name": "Khadija Lazrak",
-        "address": "105 Boulevard Massira Al Khadra, Maârif, Casablanca",
-        "phone": "+212 522 39 81 04",
+        "name": "Lina Demo",
+        "address": "30 Rue Exemple, Casablanca",
+        "phone": "+212 500 00 00 03",
         "doctor_profile": {
           "specialty": "Dermatologue",
-          "bio": "Dermatologue et vénérologue diplômée.",
+          "bio": "Profil fictif de démonstration en dermatologie médicale et soins cutanés.",
           "consultation_fee": 300,
           "available_from": "09:00:00",
           "available_to": "18:00:00"
@@ -510,20 +577,20 @@
       "patient_id": 301,
       "provider_id": 201,
       "service_id": 5,
-      "address": "15 Rue Sebta, Maârif, Casablanca",
+      "address": "15 Rue Exemple, Casablanca",
       "requested_date": "2026-12-11",
       "requested_time": "09:30:00",
       "status": "pending",
-      "notes": "Renouvellement de pansement après chirurgie mineure.",
+      "notes": "Demande de soins à domicile de démonstration.",
       "patient": {
         "id": 301,
-        "name": "Amine El Mansouri",
-        "email": "patient@rendezmed.com",
-        "phone": "+212 661 12 34 56"
+        "name": "Patient Demo 1",
+        "email": "patient@demo.test",
+        "phone": "+212 600 00 03 01"
       },
       "provider": {
         "id": 201,
-        "name": "SantéDomicile Maroc"
+        "name": "Soins Demo Casablanca"
       },
       "service": {
         "id": 5,
@@ -536,20 +603,20 @@
       "patient_id": 302,
       "provider_id": 201,
       "service_id": 6,
-      "address": "22 Avenue de France, Agdal, Rabat",
+      "address": "25 Rue Exemple, Rabat",
       "requested_date": "2026-12-09",
       "requested_time": "16:00:00",
       "status": "completed",
-      "notes": "Injection prescrite par le médecin traitant.",
+      "notes": "Injection à domicile de démonstration.",
       "patient": {
         "id": 302,
-        "name": "Fatima Zahra Ouali",
-        "email": "fatima@example.com",
-        "phone": "+212 662 98 76 54"
+        "name": "Patient Demo 2",
+        "email": "patient2@demo.test",
+        "phone": "+212 600 00 03 02"
       },
       "provider": {
         "id": 201,
-        "name": "SantéDomicile Maroc"
+        "name": "Soins Demo Casablanca"
       },
       "service": {
         "id": 6,
@@ -565,16 +632,16 @@
       "lab_id": 101,
       "requested_date": "2026-12-10",
       "status": "confirmed",
-      "notes": "Prélèvement à jeun prévu le matin.",
+      "notes": "Demande d'analyses de démonstration.",
       "patient": {
         "id": 301,
-        "name": "Amine El Mansouri",
-        "email": "patient@rendezmed.com",
-        "phone": "+212 661 12 34 56"
+        "name": "Patient Demo 1",
+        "email": "patient@demo.test",
+        "phone": "+212 600 00 03 01"
       },
       "lab": {
         "id": 101,
-        "name": "Laboratoire Central d'Analyses Anfa"
+        "name": "Labo Demo Casablanca"
       },
       "tests": [
         {
@@ -597,16 +664,16 @@
       "lab_id": 101,
       "requested_date": "2026-12-08",
       "status": "results_ready",
-      "notes": "Suivi thyroïdien semestriel.",
+      "notes": "Suivi thyroïdien de démonstration.",
       "patient": {
         "id": 302,
-        "name": "Fatima Zahra Ouali",
-        "email": "fatima@example.com",
-        "phone": "+212 662 98 76 54"
+        "name": "Patient Demo 2",
+        "email": "patient2@demo.test",
+        "phone": "+212 600 00 03 02"
       },
       "lab": {
         "id": 101,
-        "name": "Laboratoire Central d'Analyses Anfa"
+        "name": "Labo Demo Casablanca"
       },
       "tests": [
         {
@@ -621,19 +688,19 @@
   "profiles": {
     "doctor": {
       "specialty": "Cardiologue",
-      "bio": "Cardiologue interventionnel et échocardiographiste. Bilan cardiaque complet, ECG, Holter tensionnel et suivi de l'hypertension artérielle.",
+      "bio": "Profil fictif de démonstration en cardiologie, bilan cardiaque complet et ECG.",
       "consultation_fee": 400,
       "available_from": "08:30",
       "available_to": "17:00"
     },
     "homecare": {
-      "provider_name": "SantéDomicile Maroc",
-      "service_area": "Casablanca et Mohammedia",
-      "description": "Équipe d'infirmiers diplômés d'État disponibles 7j/7 pour pansements post-opératoires, injections, perfusions et surveillance médicale à domicile."
+      "provider_name": "Soins Demo Casablanca",
+      "service_area": "Casablanca",
+      "description": "Prestataire fictif de démonstration : pansements post-opératoires, injections, perfusions et surveillance à domicile."
     },
     "laboratory": {
-      "lab_name": "Laboratoire Central d'Analyses Anfa",
-      "description": "Laboratoire de biologie médicale accrédité : biochimie, hématologie, hormonologie, sérologie et prélèvements à domicile avec résultats en ligne en 24h."
+      "lab_name": "Labo Demo Casablanca",
+      "description": "Laboratoire fictif de démonstration : biochimie, hématologie, hormonologie et résultats en ligne."
     }
   }
 }
