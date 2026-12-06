@@ -2,24 +2,24 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import api from '../api/axios'
-import { 
-  Cross, 
-  ClipboardList, 
-  Microscope, 
-  Building2, 
-  LogOut, 
-  Menu, 
-  Clock, 
-  CheckCircle, 
-  Plus, 
+import {
+  Cross,
+  ClipboardList,
+  Microscope,
+  Building2,
+  LogOut,
+  Menu,
+  Clock,
+  CheckCircle,
+  Plus,
   Save,
   Trash2
 } from 'lucide-react'
 
 const TABS = [
   { key: 'requests', label: 'Lab Orders', icon: ClipboardList },
-  { key: 'tests',    label: 'Test Catalog', icon: Microscope },
-  { key: 'profile',  label: 'Lab Profile',  icon: Building2 },
+  { key: 'tests', label: 'Test Catalog', icon: Microscope },
+  { key: 'profile', label: 'Lab Profile', icon: Building2 },
 ]
 
 export default function LabDashboard() {
@@ -36,9 +36,9 @@ export default function LabDashboard() {
   const initials = user?.name?.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase() || 'L'
 
   const load = () => {
-    api.get('/lab/requests').then(r => setRequests(r.data.requests ?? [])).catch(() => {})
-    api.get('/lab/tests').then(r => setTests(r.data.tests ?? [])).catch(() => {})
-    api.get('/lab/profile').then(r => { setProfile(r.data.profile); setProfileForm(r.data.profile || {}) }).catch(() => {})
+    api.get('/lab/requests').then(r => setRequests(r.data.requests ?? [])).catch(() => { })
+    api.get('/lab/tests').then(r => setTests(r.data.tests ?? [])).catch(() => { })
+    api.get('/lab/profile').then(r => { setProfile(r.data.profile); setProfileForm(r.data.profile || {}) }).catch(() => { })
   }
 
   useEffect(() => { load() }, [])
@@ -166,48 +166,48 @@ export default function LabDashboard() {
                 <div className="table-wrap">
                   {requests.length === 0
                     ? <div className="empty-state">
-                        <div className="empty-icon">
-                          <Microscope size={40} style={{ color: 'var(--gray-350)' }} />
-                        </div>
-                        <p>No lab orders yet.</p>
+                      <div className="empty-icon">
+                        <Microscope size={40} style={{ color: 'var(--gray-350)' }} />
                       </div>
+                      <p>No lab orders yet.</p>
+                    </div>
                     : <table className="data-table">
-                        <thead>
-                          <tr>
-                            <th>Order #</th>
-                            <th>Patient</th>
-                            <th>Tests Ordered</th>
-                            <th>Date</th>
-                            <th>Status</th>
-                            <th>Action</th>
+                      <thead>
+                        <tr>
+                          <th>Order #</th>
+                          <th>Patient</th>
+                          <th>Tests Ordered</th>
+                          <th>Date</th>
+                          <th>Status</th>
+                          <th>Action</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {requests.map(r => (
+                          <tr key={r.id}>
+                            <td>#{r.id}</td>
+                            <td>{r.patient?.name ?? '—'}</td>
+                            <td>{r.tests?.map(t => t.service?.name).join(', ') || 'None'}</td>
+                            <td>{r.requested_date}</td>
+                            <td><span className={`status-pill status-${r.status}`}>{r.status}</span></td>
+                            <td>
+                              {r.status === 'pending' && (
+                                <div style={{ display: 'flex', gap: '.5rem' }}>
+                                  <button className="btn-secondary" onClick={() => updateStatus(r.id, 'confirmed')}>Accept</button>
+                                  <button className="btn-danger" onClick={() => updateStatus(r.id, 'cancelled')}>Decline</button>
+                                </div>
+                              )}
+                              {r.status === 'confirmed' && (
+                                <button className="btn-secondary" onClick={() => updateStatus(r.id, 'sample_collected')}>Sample Collected</button>
+                              )}
+                              {r.status === 'sample_collected' && (
+                                <button className="btn-secondary" onClick={() => updateStatus(r.id, 'results_ready')}>Results Ready</button>
+                              )}
+                            </td>
                           </tr>
-                        </thead>
-                        <tbody>
-                          {requests.map(r => (
-                            <tr key={r.id}>
-                              <td>#{r.id}</td>
-                              <td>{r.patient?.name ?? '—'}</td>
-                              <td>{r.tests?.map(t => t.service?.name).join(', ') || 'None'}</td>
-                              <td>{r.requested_date}</td>
-                              <td><span className={`status-pill status-${r.status}`}>{r.status}</span></td>
-                              <td>
-                                {r.status === 'pending' && (
-                                  <div style={{ display: 'flex', gap: '.5rem' }}>
-                                    <button className="btn-secondary" onClick={() => updateStatus(r.id, 'confirmed')}>Accept</button>
-                                    <button className="btn-danger" onClick={() => updateStatus(r.id, 'cancelled')}>Decline</button>
-                                  </div>
-                                )}
-                                {r.status === 'confirmed' && (
-                                  <button className="btn-secondary" onClick={() => updateStatus(r.id, 'sample_collected')}>Sample Collected</button>
-                                )}
-                                {r.status === 'sample_collected' && (
-                                  <button className="btn-secondary" onClick={() => updateStatus(r.id, 'results_ready')}>Results Ready</button>
-                                )}
-                              </td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
+                        ))}
+                      </tbody>
+                    </table>
                   }
                 </div>
               </div>
@@ -229,7 +229,7 @@ export default function LabDashboard() {
                     <div className="field"><label>Description</label>
                       <textarea placeholder="Describe the test…" value={testForm.description} onChange={e => setTestForm({ ...testForm, description: e.target.value })} />
                     </div>
-                    <div className="field"><label>Price (DZD)</label>
+                    <div className="field"><label>Price (DH)</label>
                       <input type="number" min="0" placeholder="e.g. 1500" value={testForm.price} onChange={e => setTestForm({ ...testForm, price: e.target.value })} required />
                     </div>
                     <button className="btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
@@ -247,33 +247,33 @@ export default function LabDashboard() {
                 <div className="table-wrap">
                   {tests.length === 0
                     ? <div className="empty-state">
-                        <div className="empty-icon">
-                          <Microscope size={40} style={{ color: 'var(--gray-350)' }} />
-                        </div>
-                        <p>No tests in catalog.</p>
+                      <div className="empty-icon">
+                        <Microscope size={40} style={{ color: 'var(--gray-350)' }} />
                       </div>
+                      <p>No tests in catalog.</p>
+                    </div>
                     : <table className="data-table">
-                        <thead>
-                          <tr>
-                            <th>Name</th>
-                            <th>Price</th>
-                            <th>Action</th>
+                      <thead>
+                        <tr>
+                          <th>Name</th>
+                          <th>Price</th>
+                          <th>Action</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {tests.map(s => (
+                          <tr key={s.id}>
+                            <td>{s.name}</td>
+                            <td style={{ fontWeight: 600, color: 'var(--primary)' }}>{s.price} DH</td>
+                            <td>
+                              <button className="btn-danger" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }} onClick={() => deleteTest(s.id)}>
+                                <Trash2 size={14} /> Remove
+                              </button>
+                            </td>
                           </tr>
-                        </thead>
-                        <tbody>
-                          {tests.map(s => (
-                            <tr key={s.id}>
-                              <td>{s.name}</td>
-                              <td style={{ fontWeight: 600, color: 'var(--primary)' }}>{s.price} DZD</td>
-                              <td>
-                                <button className="btn-danger" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }} onClick={() => deleteTest(s.id)}>
-                                  <Trash2 size={14} /> Remove
-                                </button>
-                              </td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
+                        ))}
+                      </tbody>
+                    </table>
                   }
                 </div>
               </div>

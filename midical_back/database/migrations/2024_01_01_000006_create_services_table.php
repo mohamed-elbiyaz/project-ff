@@ -11,9 +11,9 @@ use Illuminate\Support\Facades\Schema;
 // home care providers offer.
 //
 // Examples:
-//   - Lab offers: "Blood Test" at 800 DZD
-//   - Lab offers: "Urine Analysis" at 500 DZD
-//   - HomeCare offers: "Wound Dressing" at 1200 DZD
+//   - Lab offers: "Blood Test" at 800 DH
+//   - Lab offers: "Urine Analysis" at 500 DH
+//   - HomeCare offers: "Wound Dressing" at 1200 DH
 //
 // The 'type' column tells us if it's a lab or homecare service.
 // The 'provider_id' tells us WHICH lab or homecare it belongs to.

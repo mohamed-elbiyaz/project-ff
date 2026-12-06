@@ -2,20 +2,20 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import api from '../api/axios'
-import { 
-  Cross, 
-  Users, 
-  Settings, 
-  LogOut, 
-  Menu, 
-  Stethoscope, 
+import {
+  Cross,
+  Users,
+  Settings,
+  LogOut,
+  Menu,
+  Stethoscope,
   UserCheck,
   Trash2,
   FolderOpen
 } from 'lucide-react'
 
 const TABS = [
-  { key: 'users',    label: 'Users',    icon: Users },
+  { key: 'users', label: 'Users', icon: Users },
   { key: 'services', label: 'Services', icon: Settings },
 ]
 
@@ -29,8 +29,8 @@ export default function AdminPanel() {
 
   const initials = user?.name?.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase() || 'A'
 
-  const loadUsers    = () => api.get('/admin/users').then(r => setUsers(r.data.data ?? r.data)).catch(() => {})
-  const loadServices = () => api.get('/admin/services').then(r => setServices(r.data.data ?? r.data)).catch(() => {})
+  const loadUsers = () => api.get('/admin/users').then(r => setUsers(r.data.data ?? r.data)).catch(() => { })
+  const loadServices = () => api.get('/admin/services').then(r => setServices(r.data.data ?? r.data)).catch(() => { })
 
   useEffect(() => { loadUsers(); loadServices() }, [])
 
@@ -175,48 +175,48 @@ export default function AdminPanel() {
               <div className="table-wrap">
                 {users.length === 0
                   ? <div className="empty-state">
-                      <div className="empty-icon">
-                        <Users size={40} style={{ color: 'var(--gray-350)' }} />
-                      </div>
-                      <p>No users found.</p>
+                    <div className="empty-icon">
+                      <Users size={40} style={{ color: 'var(--gray-350)' }} />
                     </div>
+                    <p>No users found.</p>
+                  </div>
                   : <table className="data-table">
-                      <thead>
-                        <tr>
-                          <th>ID</th>
-                          <th>Name</th>
-                          <th>Email</th>
-                          <th>Role</th>
-                          <th>Actions</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {users.map(u => (
-                          <tr key={u.id}>
-                            <td style={{ color: 'var(--gray-400)', fontWeight: 600 }}>#{u.id}</td>
-                            <td>
-                              <div style={{ display: 'flex', alignItems: 'center', gap: '.6rem' }}>
-                                <div className="avatar" style={{ width: 28, height: 28, fontSize: '.65rem' }}>
-                                  {u.name?.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase()}
-                                </div>
-                                {u.name}
+                    <thead>
+                      <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {users.map(u => (
+                        <tr key={u.id}>
+                          <td style={{ color: 'var(--gray-400)', fontWeight: 600 }}>#{u.id}</td>
+                          <td>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '.6rem' }}>
+                              <div className="avatar" style={{ width: 28, height: 28, fontSize: '.65rem' }}>
+                                {u.name?.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase()}
                               </div>
-                            </td>
-                            <td style={{ color: 'var(--gray-500)' }}>{u.email}</td>
-                            <td>
-                              <span className={`badge ${roleBadge(u.role?.name)}`}>
-                                {u.role?.name ?? '—'}
-                              </span>
-                            </td>
-                            <td>
-                              <button className="btn-danger" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }} onClick={() => deleteUser(u.id)}>
-                                <Trash2 size={14} /> Delete
-                              </button>
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
+                              {u.name}
+                            </div>
+                          </td>
+                          <td style={{ color: 'var(--gray-500)' }}>{u.email}</td>
+                          <td>
+                            <span className={`badge ${roleBadge(u.role?.name)}`}>
+                              {u.role?.name ?? '—'}
+                            </span>
+                          </td>
+                          <td>
+                            <button className="btn-danger" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }} onClick={() => deleteUser(u.id)}>
+                              <Trash2 size={14} /> Delete
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 }
               </div>
             </div>
@@ -232,41 +232,41 @@ export default function AdminPanel() {
               <div className="table-wrap">
                 {services.length === 0
                   ? <div className="empty-state">
-                      <div className="empty-icon">
-                        <FolderOpen size={40} style={{ color: 'var(--gray-350)' }} />
-                      </div>
-                      <p>No services found.</p>
+                    <div className="empty-icon">
+                      <FolderOpen size={40} style={{ color: 'var(--gray-350)' }} />
                     </div>
+                    <p>No services found.</p>
+                  </div>
                   : <table className="data-table">
-                      <thead>
-                        <tr>
-                          <th>ID</th>
-                          <th>Name</th>
-                          <th>Type</th>
-                          <th>Price</th>
-                          <th>Actions</th>
+                    <thead>
+                      <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Type</th>
+                        <th>Price</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {services.map(s => (
+                        <tr key={s.id}>
+                          <td style={{ color: 'var(--gray-400)', fontWeight: 600 }}>#{s.id}</td>
+                          <td style={{ fontWeight: 500 }}>{s.name}</td>
+                          <td>
+                            <span className={`badge ${s.type === 'doctor' ? 'badge-blue' : s.type === 'homecare' ? 'badge-orange' : 'badge-teal'}`}>
+                              {s.type}
+                            </span>
+                          </td>
+                          <td style={{ fontWeight: 600, color: 'var(--primary)' }}>{s.price} DH</td>
+                          <td>
+                            <button className="btn-danger" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }} onClick={() => deleteService(s.id)}>
+                              <Trash2 size={14} /> Delete
+                            </button>
+                          </td>
                         </tr>
-                      </thead>
-                      <tbody>
-                        {services.map(s => (
-                          <tr key={s.id}>
-                            <td style={{ color: 'var(--gray-400)', fontWeight: 600 }}>#{s.id}</td>
-                            <td style={{ fontWeight: 500 }}>{s.name}</td>
-                            <td>
-                              <span className={`badge ${s.type === 'doctor' ? 'badge-blue' : s.type === 'homecare' ? 'badge-orange' : 'badge-teal'}`}>
-                                {s.type}
-                              </span>
-                            </td>
-                            <td style={{ fontWeight: 600, color: 'var(--primary)' }}>{s.price} DZD</td>
-                            <td>
-                              <button className="btn-danger" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }} onClick={() => deleteService(s.id)}>
-                                <Trash2 size={14} /> Delete
-                              </button>
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
+                      ))}
+                    </tbody>
+                  </table>
                 }
               </div>
             </div>

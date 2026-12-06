@@ -31,7 +31,7 @@ return new class extends Migration
                   ->onDelete('cascade');         // If user deleted, delete profile too
             $table->string('specialty', 100);              // e.g. "Cardiology"
             $table->text('bio')->nullable();                // About the doctor
-            $table->decimal('consultation_fee', 8, 2)      // e.g. 500.00 DZD
+            $table->decimal('consultation_fee', 8, 2)      // e.g. 500.00 DH
                   ->default(0.00);
             $table->time('available_from')->nullable();    // e.g. 08:00
             $table->time('available_to')->nullable();      // e.g. 17:00

@@ -2,25 +2,25 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import api from '../api/axios'
-import { 
-  Cross, 
-  ClipboardList, 
-  Wrench, 
-  UserCircle, 
-  LogOut, 
-  Menu, 
-  Clock, 
-  CheckCircle, 
-  Home, 
-  Plus, 
+import {
+  Cross,
+  ClipboardList,
+  Wrench,
+  UserCircle,
+  LogOut,
+  Menu,
+  Clock,
+  CheckCircle,
+  Home,
+  Plus,
   Save,
   Trash2
 } from 'lucide-react'
 
 const TABS = [
   { key: 'requests', label: 'Visit Requests', icon: ClipboardList },
-  { key: 'services', label: 'My Services',    icon: Wrench },
-  { key: 'profile',  label: 'My Profile',     icon: UserCircle },
+  { key: 'services', label: 'My Services', icon: Wrench },
+  { key: 'profile', label: 'My Profile', icon: UserCircle },
 ]
 
 export default function HomecareDashboard() {
@@ -37,9 +37,9 @@ export default function HomecareDashboard() {
   const initials = user?.name?.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase() || 'H'
 
   const load = () => {
-    api.get('/homecare/requests').then(r => setRequests(r.data.requests ?? [])).catch(() => {})
-    api.get('/homecare/services').then(r => setServices(r.data.services ?? [])).catch(() => {})
-    api.get('/homecare/profile').then(r => { setProfile(r.data.profile); setProfileForm(r.data.profile || {}) }).catch(() => {})
+    api.get('/homecare/requests').then(r => setRequests(r.data.requests ?? [])).catch(() => { })
+    api.get('/homecare/services').then(r => setServices(r.data.services ?? [])).catch(() => { })
+    api.get('/homecare/profile').then(r => { setProfile(r.data.profile); setProfileForm(r.data.profile || {}) }).catch(() => { })
   }
 
   useEffect(() => { load() }, [])
@@ -166,47 +166,47 @@ export default function HomecareDashboard() {
                 <div className="table-wrap">
                   {requests.length === 0
                     ? <div className="empty-state">
-                        <div className="empty-icon">
-                          <Home size={40} style={{ color: 'var(--gray-350)' }} />
-                        </div>
-                        <p>No visit requests yet.</p>
+                      <div className="empty-icon">
+                        <Home size={40} style={{ color: 'var(--gray-350)' }} />
                       </div>
+                      <p>No visit requests yet.</p>
+                    </div>
                     : <table className="data-table">
-                        <thead>
-                          <tr>
-                            <th>#</th>
-                            <th>Patient</th>
-                            <th>Service</th>
-                            <th>Date</th>
-                            <th>Address</th>
-                            <th>Status</th>
-                            <th>Action</th>
+                      <thead>
+                        <tr>
+                          <th>#</th>
+                          <th>Patient</th>
+                          <th>Service</th>
+                          <th>Date</th>
+                          <th>Address</th>
+                          <th>Status</th>
+                          <th>Action</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {requests.map(r => (
+                          <tr key={r.id}>
+                            <td>#{r.id}</td>
+                            <td>{r.patient?.name ?? '—'}</td>
+                            <td>{r.service?.name ?? '—'}</td>
+                            <td>{r.requested_date}</td>
+                            <td style={{ fontSize: '.8rem', color: 'var(--gray-500)' }}>{r.address}</td>
+                            <td><span className={`status-pill status-${r.status}`}>{r.status}</span></td>
+                            <td>
+                              {r.status === 'pending' && (
+                                <div style={{ display: 'flex', gap: '.5rem' }}>
+                                  <button className="btn-secondary" onClick={() => updateStatus(r.id, 'confirmed')}>Accept</button>
+                                  <button className="btn-danger" onClick={() => updateStatus(r.id, 'cancelled')}>Decline</button>
+                                </div>
+                              )}
+                              {r.status === 'confirmed' && (
+                                <button className="btn-secondary" onClick={() => updateStatus(r.id, 'completed')}>Complete</button>
+                              )}
+                            </td>
                           </tr>
-                        </thead>
-                        <tbody>
-                          {requests.map(r => (
-                            <tr key={r.id}>
-                              <td>#{r.id}</td>
-                              <td>{r.patient?.name ?? '—'}</td>
-                              <td>{r.service?.name ?? '—'}</td>
-                              <td>{r.requested_date}</td>
-                              <td style={{ fontSize: '.8rem', color: 'var(--gray-500)' }}>{r.address}</td>
-                              <td><span className={`status-pill status-${r.status}`}>{r.status}</span></td>
-                              <td>
-                                {r.status === 'pending' && (
-                                  <div style={{ display: 'flex', gap: '.5rem' }}>
-                                    <button className="btn-secondary" onClick={() => updateStatus(r.id, 'confirmed')}>Accept</button>
-                                    <button className="btn-danger" onClick={() => updateStatus(r.id, 'cancelled')}>Decline</button>
-                                  </div>
-                                )}
-                                {r.status === 'confirmed' && (
-                                  <button className="btn-secondary" onClick={() => updateStatus(r.id, 'completed')}>Complete</button>
-                                )}
-                              </td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
+                        ))}
+                      </tbody>
+                    </table>
                   }
                 </div>
               </div>
@@ -228,7 +228,7 @@ export default function HomecareDashboard() {
                     <div className="field"><label>Description</label>
                       <textarea placeholder="Describe the service…" value={serviceForm.description} onChange={e => setServiceForm({ ...serviceForm, description: e.target.value })} />
                     </div>
-                    <div className="field"><label>Price (DZD)</label>
+                    <div className="field"><label>Price (DH)</label>
                       <input type="number" min="0" placeholder="e.g. 1500" value={serviceForm.price} onChange={e => setServiceForm({ ...serviceForm, price: e.target.value })} required />
                     </div>
                     <button className="btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
@@ -246,33 +246,33 @@ export default function HomecareDashboard() {
                 <div className="table-wrap">
                   {services.length === 0
                     ? <div className="empty-state">
-                        <div className="empty-icon">
-                          <Wrench size={40} style={{ color: 'var(--gray-350)' }} />
-                        </div>
-                        <p>No services yet.</p>
+                      <div className="empty-icon">
+                        <Wrench size={40} style={{ color: 'var(--gray-350)' }} />
                       </div>
+                      <p>No services yet.</p>
+                    </div>
                     : <table className="data-table">
-                        <thead>
-                          <tr>
-                            <th>Name</th>
-                            <th>Price</th>
-                            <th>Action</th>
+                      <thead>
+                        <tr>
+                          <th>Name</th>
+                          <th>Price</th>
+                          <th>Action</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {services.map(s => (
+                          <tr key={s.id}>
+                            <td>{s.name}</td>
+                            <td style={{ fontWeight: 600, color: 'var(--primary)' }}>{s.price} DH</td>
+                            <td>
+                              <button className="btn-danger" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }} onClick={() => deleteService(s.id)}>
+                                <Trash2 size={14} /> Remove
+                              </button>
+                            </td>
                           </tr>
-                        </thead>
-                        <tbody>
-                          {services.map(s => (
-                            <tr key={s.id}>
-                              <td>{s.name}</td>
-                              <td style={{ fontWeight: 600, color: 'var(--primary)' }}>{s.price} DZD</td>
-                              <td>
-                                <button className="btn-danger" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }} onClick={() => deleteService(s.id)}>
-                                  <Trash2 size={14} /> Remove
-                                </button>
-                              </td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
+                        ))}
+                      </tbody>
+                    </table>
                   }
                 </div>
               </div>

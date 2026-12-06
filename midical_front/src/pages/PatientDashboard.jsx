@@ -5,10 +5,10 @@ import api from '../api/axios'
 import { Cross, LayoutDashboard, Building2, CalendarDays, ClipboardList, LogOut, Menu, Bell, Stethoscope, Home, Microscope, Calendar, Search, X, MapPin, Clock } from 'lucide-react'
 
 const TABS = [
-  { key: 'overview',  label: 'Overview',     icon: LayoutDashboard },
-  { key: 'services',  label: 'Services',      icon: Building2 },
-  { key: 'book',      label: 'Book',          icon: CalendarDays },
-  { key: 'requests',  label: 'My Requests',   icon: ClipboardList },
+  { key: 'overview', label: 'Overview', icon: LayoutDashboard },
+  { key: 'services', label: 'Services', icon: Building2 },
+  { key: 'book', label: 'Book', icon: CalendarDays },
+  { key: 'requests', label: 'My Requests', icon: ClipboardList },
 ]
 
 export default function PatientDashboard() {
@@ -31,9 +31,9 @@ export default function PatientDashboard() {
   const [viewingDoctorProfile, setViewingDoctorProfile] = useState(null)
 
   useEffect(() => {
-    api.get('/patient/services').then(r => setServices(r.data)).catch(() => {})
-    api.get('/patient/requests').then(r => setRequests(r.data)).catch(() => {})
-    
+    api.get('/patient/services').then(r => setServices(r.data)).catch(() => { })
+    api.get('/patient/requests').then(r => setRequests(r.data)).catch(() => { })
+
     // Check if redirected with a booking action
     if (location.state?.tab === 'book' && location.state?.doctor) {
       setTab('book')
@@ -203,7 +203,7 @@ export default function PatientDashboard() {
                       : (requests.appointments || []).slice(0, 3).map(a => (
                         <div className="service-item" key={a.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                           <div style={{ display: 'flex', flexDirection: 'column' }}>
-                            <span 
+                            <span
                               style={{ fontWeight: 600, color: 'var(--primary)', cursor: 'pointer' }}
                               onClick={() => {
                                 if (a.doctor) {
@@ -271,7 +271,7 @@ export default function PatientDashboard() {
                       : items.map(s => (
                         <div className="service-item" key={s.id}>
                           <span className="service-name">{s.name}</span>
-                          <span className="service-price">{s.price} DZD</span>
+                          <span className="service-price">{s.price} DH</span>
                         </div>
                       ))
                     }
@@ -450,50 +450,50 @@ export default function PatientDashboard() {
                 <div className="card-header"><h3>Appointments</h3></div>
                 <div className="table-wrap">
                   {(requests.appointments || []).length === 0
-                    ? <div className="empty-state"><div className="empty-icon"><Calendar /></div><p>No appointments yet. <button style={{background:'none',border:'none',color:'var(--accent)',cursor:'pointer'}} onClick={() => setTab('book')}>Book one now →</button></p></div>
+                    ? <div className="empty-state"><div className="empty-icon"><Calendar /></div><p>No appointments yet. <button style={{ background: 'none', border: 'none', color: 'var(--accent)', cursor: 'pointer' }} onClick={() => setTab('book')}>Book one now →</button></p></div>
                     : <table className="data-table">
-                        <thead>
-                          <tr>
-                            <th>#</th>
-                            <th>Doctor</th>
-                            <th>Date</th>
-                            <th>Time</th>
-                            <th>Status</th>
+                      <thead>
+                        <tr>
+                          <th>#</th>
+                          <th>Doctor</th>
+                          <th>Date</th>
+                          <th>Time</th>
+                          <th>Status</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {requests.appointments.map(a => (
+                          <tr key={a.id}>
+                            <td>{a.id}</td>
+                            <td>
+                              <span
+                                style={{ fontWeight: 600, color: 'var(--primary)', cursor: 'pointer', textDecoration: 'underline' }}
+                                onClick={() => {
+                                  if (a.doctor) {
+                                    setViewingDoctorProfile({
+                                      id: a.doctor.id,
+                                      name: a.doctor.name,
+                                      specialty: a.doctor.doctor_profile?.specialty || '—',
+                                      bio: a.doctor.doctor_profile?.bio || '',
+                                      consultation_fee: a.doctor.doctor_profile?.consultation_fee,
+                                      available_from: a.doctor.doctor_profile?.available_from,
+                                      available_to: a.doctor.doctor_profile?.available_to,
+                                      address: a.doctor.address,
+                                      phone: a.doctor.phone
+                                    })
+                                  }
+                                }}
+                              >
+                                {a.doctor ? `Dr. ${a.doctor.name}` : '—'}
+                              </span>
+                            </td>
+                            <td>{a.appointment_date}</td>
+                            <td>{a.appointment_time ? a.appointment_time.substring(0, 5) : ''}</td>
+                            <td><span className={`status-pill status-${a.status}`}>{a.status}</span></td>
                           </tr>
-                        </thead>
-                        <tbody>
-                          {requests.appointments.map(a => (
-                            <tr key={a.id}>
-                              <td>{a.id}</td>
-                              <td>
-                                <span 
-                                  style={{ fontWeight: 600, color: 'var(--primary)', cursor: 'pointer', textDecoration: 'underline' }}
-                                  onClick={() => {
-                                    if (a.doctor) {
-                                      setViewingDoctorProfile({
-                                        id: a.doctor.id,
-                                        name: a.doctor.name,
-                                        specialty: a.doctor.doctor_profile?.specialty || '—',
-                                        bio: a.doctor.doctor_profile?.bio || '',
-                                        consultation_fee: a.doctor.doctor_profile?.consultation_fee,
-                                        available_from: a.doctor.doctor_profile?.available_from,
-                                        available_to: a.doctor.doctor_profile?.available_to,
-                                        address: a.doctor.address,
-                                        phone: a.doctor.phone
-                                      })
-                                    }
-                                  }}
-                                >
-                                  {a.doctor ? `Dr. ${a.doctor.name}` : '—'}
-                                </span>
-                              </td>
-                              <td>{a.appointment_date}</td>
-                              <td>{a.appointment_time ? a.appointment_time.substring(0, 5) : ''}</td>
-                              <td><span className={`status-pill status-${a.status}`}>{a.status}</span></td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
+                        ))}
+                      </tbody>
+                    </table>
                   }
                 </div>
               </div>
@@ -505,29 +505,29 @@ export default function PatientDashboard() {
                   {(requests.homecares || []).length === 0
                     ? <div className="empty-state"><div className="empty-icon"><Home /></div><p>No home care requests yet.</p></div>
                     : <table className="data-table">
-                        <thead>
-                          <tr>
-                            <th>#</th>
-                            <th>Provider</th>
-                            <th>Service</th>
-                            <th>Date</th>
-                            <th>Time</th>
-                            <th>Status</th>
+                      <thead>
+                        <tr>
+                          <th>#</th>
+                          <th>Provider</th>
+                          <th>Service</th>
+                          <th>Date</th>
+                          <th>Time</th>
+                          <th>Status</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {requests.homecares.map(h => (
+                          <tr key={h.id}>
+                            <td>{h.id}</td>
+                            <td>{h.provider ? h.provider.name : '—'}</td>
+                            <td>{h.service ? h.service.name : '—'}</td>
+                            <td>{h.requested_date}</td>
+                            <td>{h.requested_time ? h.requested_time.substring(0, 5) : ''}</td>
+                            <td><span className={`status-pill status-${h.status}`}>{h.status}</span></td>
                           </tr>
-                        </thead>
-                        <tbody>
-                          {requests.homecares.map(h => (
-                            <tr key={h.id}>
-                              <td>{h.id}</td>
-                              <td>{h.provider ? h.provider.name : '—'}</td>
-                              <td>{h.service ? h.service.name : '—'}</td>
-                              <td>{h.requested_date}</td>
-                              <td>{h.requested_time ? h.requested_time.substring(0, 5) : ''}</td>
-                              <td><span className={`status-pill status-${h.status}`}>{h.status}</span></td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
+                        ))}
+                      </tbody>
+                    </table>
                   }
                 </div>
               </div>
@@ -538,18 +538,18 @@ export default function PatientDashboard() {
                   {(requests.lab_requests || []).length === 0
                     ? <div className="empty-state"><div className="empty-icon"><Microscope /></div><p>No lab orders yet.</p></div>
                     : <table className="data-table">
-                        <thead><tr><th>#</th><th>Date</th><th>Tests</th><th>Status</th></tr></thead>
-                        <tbody>
-                          {requests.lab_requests.map(r => (
-                            <tr key={r.id}>
-                              <td>{r.id}</td>
-                              <td>{r.requested_date}</td>
-                              <td>{r.tests?.length || 0} test(s)</td>
-                              <td><span className={`status-pill status-${r.status}`}>{r.status}</span></td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
+                      <thead><tr><th>#</th><th>Date</th><th>Tests</th><th>Status</th></tr></thead>
+                      <tbody>
+                        {requests.lab_requests.map(r => (
+                          <tr key={r.id}>
+                            <td>{r.id}</td>
+                            <td>{r.requested_date}</td>
+                            <td>{r.tests?.length || 0} test(s)</td>
+                            <td><span className={`status-pill status-${r.status}`}>{r.status}</span></td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
                   }
                 </div>
               </div>
@@ -627,13 +627,13 @@ export default function PatientDashboard() {
                 <Stethoscope size={36} />
               </div>
             </div>
-            
+
             <div style={{ padding: '56px 24px 24px 24px' }}>
               <h2 style={{ fontSize: '1.5rem', fontWeight: 700 }}>Dr. {viewingDoctorProfile.name}</h2>
               <p style={{ color: 'var(--primary)', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.25rem', marginTop: '4px' }}>
                 <Cross size={14} /> {viewingDoctorProfile.specialty}
               </p>
-              
+
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', margin: '1.5rem 0', padding: '1rem', background: 'var(--surface-hover)', borderRadius: '10px', border: '1px solid var(--border)' }}>
                 <div>
                   <span style={{ fontSize: '0.8rem', color: 'var(--gray-500)', display: 'block' }}>Tarif de consultation</span>
