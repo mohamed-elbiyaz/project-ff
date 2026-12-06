@@ -92,7 +92,7 @@ export function isHtmlFallbackResponse(response) {
 }
 
 /**
- * Returns true when the backend API is unreachable, offline, or the route is not found.
+ * Returns true when the backend API is unreachable, offline, or not hosted (e.g. static Vercel deploy).
  * Preserves real Laravel validation (422), auth (401/403), and business JSON errors when backend is running.
  */
 export function isBackendUnavailable(error) {
@@ -108,12 +108,15 @@ export function isBackendUnavailable(error) {
   // Gateway / proxy unreachable errors
   if (status === 502 || status === 503 || status === 504) return true
 
-  // Vite dev proxy returns HTTP 500 with empty/text body when localhost:8000 is down
-  if (status === 500 && !isJson) return true
+  // Static hosts (like Vercel) reject POST/PUT/DELETE to /api/* with 405 Method Not Allowed
+  if (status === 405) return true
 
-  // Missing API server (HTML/plain 404) or unregistered route on backend
+  // A running Laravel API always responds with JSON; HTML/empty/plain-text errors mean no backend API
+  if (!isJson) return true
+
+  // Missing route on backend or edge host JSON 404 error (e.g. Vercel NOT_FOUND)
   if (status === 404) {
-    if (!isJson) return true
+    if (data?.error?.code) return true
     if (typeof data?.message === 'string' && /route .+ could not be found/i.test(data.message)) {
       return true
     }
@@ -308,18 +311,18 @@ export function resolveMockResponse(config) {
         : { id: 301, name: 'Patient Demo 1', email: 'patient@demo.test', phone: '+212 600 00 03 01' },
       doctor: doctorObj
         ? {
-            id: doctorObj.id,
-            name: doctorObj.name,
-            address: doctorObj.address,
-            phone: doctorObj.phone,
-            doctor_profile: {
-              specialty: doctorObj.specialty,
-              bio: doctorObj.bio,
-              consultation_fee: doctorObj.consultation_fee,
-              available_from: doctorObj.available_from,
-              available_to: doctorObj.available_to,
-            },
-          }
+          id: doctorObj.id,
+          name: doctorObj.name,
+          address: doctorObj.address,
+          phone: doctorObj.phone,
+          doctor_profile: {
+            specialty: doctorObj.specialty,
+            bio: doctorObj.bio,
+            consultation_fee: doctorObj.consultation_fee,
+            available_from: doctorObj.available_from,
+            available_to: doctorObj.available_to,
+          },
+        }
         : null,
     }
     store.appointments.unshift(appointment)
