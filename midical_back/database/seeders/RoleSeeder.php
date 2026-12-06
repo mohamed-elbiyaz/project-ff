@@ -40,6 +40,6 @@ class RoleSeeder extends Seeder
             );
         }
 
-        $this->command->info('✅ Roles seeded: admin, doctor, patient, homecare, laboratory');
+        $this->command->info(' Roles seeded: admin, doctor, patient, homecare, laboratory');
     }
 }

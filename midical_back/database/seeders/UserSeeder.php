@@ -31,7 +31,7 @@ class UserSeeder extends Seeder
         $adminRoleId = DB::table('roles')->where('name', 'admin')->value('id');
 
         if (!$adminRoleId) {
-            $this->command->error('❌ Admin role not found! Run RoleSeeder first.');
+            $this->command->error(' Admin role not found! Run RoleSeeder first.');
             return;
         }
 
@@ -50,9 +50,9 @@ class UserSeeder extends Seeder
             ]
         );
 
-        $this->command->info('✅ Admin user created:');
+        $this->command->info('Admin user created:');
         $this->command->info('   Email    → admin@rendezmed.com');
         $this->command->info('   Password → Admin@1234');
-        $this->command->warn('   ⚠️  Change this password after first login!');
+        $this->command->warn('  Change this password after first login!');
     }
 }

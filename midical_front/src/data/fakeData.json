@@ -1,0 +1,639 @@
+{
+  "doctors": [
+    {
+      "id": 1,
+      "name": "Jihane Aniba",
+      "phone": "+212 522 48 19 20",
+      "address": "42 Boulevard d'Anfa, Casablanca",
+      "city": "Casablanca",
+      "specialty": "Gynécologue Obstétricienne",
+      "bio": "Spécialiste en gynécologie obstétrique, suivi de grossesse, échographie 3D/4D et chirurgie gynécologique avec plus de 12 ans d'expérience.",
+      "consultation_fee": 350,
+      "available_from": "09:00:00",
+      "available_to": "17:30:00",
+      "has_profile": true
+    },
+    {
+      "id": 2,
+      "name": "Abdellatif Janane",
+      "phone": "+212 537 77 45 10",
+      "address": "18 Avenue Fal Ould Oumeir, Agdal, Rabat",
+      "city": "Rabat",
+      "specialty": "Urologue",
+      "bio": "Professeur en chirurgie urologique et andrologie. Prise en charge des pathologies rénales, prostatiques et chirurgie mini-invasive.",
+      "consultation_fee": 400,
+      "available_from": "08:30:00",
+      "available_to": "16:30:00",
+      "has_profile": true
+    },
+    {
+      "id": 3,
+      "name": "Khadija Lazrak",
+      "phone": "+212 522 39 81 04",
+      "address": "105 Boulevard Massira Al Khadra, Maârif, Casablanca",
+      "city": "Casablanca",
+      "specialty": "Dermatologue",
+      "bio": "Dermatologue et vénérologue diplômée. Soins dermatologiques médicaux, pédiatriques, laser dermatologique et médecine esthétique.",
+      "consultation_fee": 300,
+      "available_from": "09:00:00",
+      "available_to": "18:00:00",
+      "has_profile": true
+    },
+    {
+      "id": 4,
+      "name": "Youssef Benali",
+      "phone": "+212 522 25 63 90",
+      "address": "24 Rue Jean Jaurès, Gautier, Casablanca",
+      "city": "Casablanca",
+      "specialty": "Cardiologue",
+      "bio": "Cardiologue interventionnel et échocardiographiste. Bilan cardiaque complet, ECG, Holter tensionnel et suivi de l'hypertension artérielle.",
+      "consultation_fee": 400,
+      "available_from": "08:30:00",
+      "available_to": "17:00:00",
+      "has_profile": true
+    },
+    {
+      "id": 5,
+      "name": "Salma El Fassi",
+      "phone": "+212 537 68 22 14",
+      "address": "12 Avenue Mehdi Ben Barka, Souissi, Rabat",
+      "city": "Rabat",
+      "specialty": "Pédiatre",
+      "bio": "Pédiatre et néonatologue dédiée au suivi du nourrisson, de l'enfant et de l'adolescent. Vaccination, nutrition infantile et urgences pédiatriques.",
+      "consultation_fee": 300,
+      "available_from": "09:00:00",
+      "available_to": "17:30:00",
+      "has_profile": true
+    },
+    {
+      "id": 6,
+      "name": "Karim Tazi",
+      "phone": "+212 539 94 11 82",
+      "address": "56 Boulevard Pasteur, Tanger",
+      "city": "Tanger",
+      "specialty": "Médecin Généraliste",
+      "bio": "Médecin généraliste et médecin de famille. Consultations générales, suivi des maladies chroniques (diabète, HTA) et bilans préventifs.",
+      "consultation_fee": 200,
+      "available_from": "08:00:00",
+      "available_to": "18:30:00",
+      "has_profile": true
+    },
+    {
+      "id": 7,
+      "name": "Nadia Berrada",
+      "phone": "+212 524 43 72 55",
+      "address": "89 Avenue Mohammed V, Guéliz, Marrakech",
+      "city": "Marrakech",
+      "specialty": "Cardiologue",
+      "bio": "Spécialiste en cardiologie clinique et épreuve d'effort. Prévention cardiovasculaire et prise en charge des troubles du rythme cardiaque.",
+      "consultation_fee": 350,
+      "available_from": "09:00:00",
+      "available_to": "16:30:00",
+      "has_profile": true
+    },
+    {
+      "id": 8,
+      "name": "Omar Chraibi",
+      "phone": "+212 535 62 30 48",
+      "address": "31 Avenue Hassan II, Ville Nouvelle, Fès",
+      "city": "Fès",
+      "specialty": "Médecin Généraliste",
+      "bio": "Médecin généraliste expérimenté en médecine interne et suivi familial. Écoute attentive, certificats médicaux et orientation spécialisée.",
+      "consultation_fee": 200,
+      "available_from": "08:30:00",
+      "available_to": "17:00:00",
+      "has_profile": true
+    },
+    {
+      "id": 9,
+      "name": "Amina Alaoui",
+      "phone": "+212 539 32 58 91",
+      "address": "14 Avenue Mohammed VI, Malabata, Tanger",
+      "city": "Tanger",
+      "specialty": "Pédiatre",
+      "bio": "Pédiatre spécialisée en allergologie et pneumologie pédiatrique. Suivi complet de croissance et prise en charge de l'asthme infantile.",
+      "consultation_fee": 300,
+      "available_from": "09:00:00",
+      "available_to": "17:00:00",
+      "has_profile": true
+    },
+    {
+      "id": 10,
+      "name": "Mehdi Kettani",
+      "phone": "+212 524 44 90 13",
+      "address": "7 Rue de la Liberté, Guéliz, Marrakech",
+      "city": "Marrakech",
+      "specialty": "Dermatologue",
+      "bio": "Dermatologue spécialisé dans le traitement de l'acné, eczéma, psoriasis, dépistage des grains de beauté et soins capillaires.",
+      "consultation_fee": 320,
+      "available_from": "09:30:00",
+      "available_to": "18:00:00",
+      "has_profile": true
+    },
+    {
+      "id": 11,
+      "name": "Hicham Bennani",
+      "phone": "+212 535 93 14 67",
+      "address": "64 Boulevard des FAR, Fès",
+      "city": "Fès",
+      "specialty": "Cardiologue",
+      "bio": "Cardiologue diplômé de la faculté de médecine de Fès. Échographie cardiaque Doppler, suivi post-infarctus et cardiologie du sport.",
+      "consultation_fee": 350,
+      "available_from": "08:30:00",
+      "available_to": "16:30:00",
+      "has_profile": true
+    },
+    {
+      "id": 12,
+      "name": "Sanae Idrissi",
+      "phone": "+212 537 70 88 21",
+      "address": "29 Avenue Allal Ben Abdellah, Hassan, Rabat",
+      "city": "Rabat",
+      "specialty": "Médecin Généraliste",
+      "bio": "Médecine générale, diététique médicale et suivi des patients âgés. Consultations sur rendez-vous au cabinet ou en téléconsultation.",
+      "consultation_fee": 200,
+      "available_from": "08:30:00",
+      "available_to": "18:00:00",
+      "has_profile": true
+    }
+  ],
+  "laboratories": [
+    {
+      "id": 101,
+      "name": "Laboratoire Central d'Analyses Anfa",
+      "phone": "+212 522 27 40 15",
+      "address": "78 Boulevard d'Anfa, Casablanca",
+      "city": "Casablanca",
+      "description": "Laboratoire de biologie médicale accrédité : biochimie, hématologie, hormonologie, sérologie et prélèvements à domicile avec résultats en ligne en 24h."
+    },
+    {
+      "id": 102,
+      "name": "Laboratoire BioMed Agdal",
+      "phone": "+212 537 67 12 90",
+      "address": "33 Avenue de France, Agdal, Rabat",
+      "city": "Rabat",
+      "description": "Analyses médicales générales et spécialisées, biologie moléculaire (PCR), bilans pré-opératoires et suivi de grossesse."
+    },
+    {
+      "id": 103,
+      "name": "Laboratoire du Détroit",
+      "phone": "+212 539 94 55 30",
+      "address": "21 Boulevard Mohammed V, Tanger",
+      "city": "Tanger",
+      "description": "Plateau technique automatisé de dernière génération pour bilans sanguins, bactériologie, parasitologie et tests d'allergie."
+    },
+    {
+      "id": 104,
+      "name": "Laboratoire Atlas Biologie",
+      "phone": "+212 524 43 18 76",
+      "address": "45 Boulevard Zerktouni, Guéliz, Marrakech",
+      "city": "Marrakech",
+      "description": "Bilans de santé complets, dosages vitaminiques, marqueurs cardiaques et prélèvements sans rendez-vous dès 7h30."
+    },
+    {
+      "id": 105,
+      "name": "Laboratoire Al Quaraouiyine",
+      "phone": "+212 535 65 29 44",
+      "address": "16 Avenue des Forces Armées Royales, Fès",
+      "city": "Fès",
+      "description": "Analyses d'hématologie, hémostase, immunologie et microbiologie avec service d'urgence biologique et transmission sécurisée."
+    },
+    {
+      "id": 106,
+      "name": "Laboratoire Pasteur Diagnostic",
+      "phone": "+212 522 98 34 60",
+      "address": "112 Boulevard Abdelmoumen, Casablanca",
+      "city": "Casablanca",
+      "description": "Centre d'analyses médicales spécialisé en endocrinologie, fertilité, bilans lipidiques et dépistage métabolique."
+    }
+  ],
+  "homecares": [
+    {
+      "id": 201,
+      "name": "SantéDomicile Maroc",
+      "phone": "+212 661 45 78 90",
+      "address": "Quartier Maârif, Casablanca",
+      "city": "Casablanca",
+      "service_area": "Casablanca et Mohammedia",
+      "description": "Équipe d'infirmiers diplômés d'État disponibles 7j/7 pour pansements post-opératoires, injections, perfusions et surveillance médicale à domicile."
+    },
+    {
+      "id": 202,
+      "name": "Infirmier Express Rabat",
+      "phone": "+212 662 88 13 42",
+      "address": "Agdal & Hay Riad, Rabat",
+      "city": "Rabat",
+      "service_area": "Rabat, Salé et Témara",
+      "description": "Soins infirmiers rapides à domicile, prise de tension et glycémie, soins de plaies chroniques et accompagnement des seniors."
+    },
+    {
+      "id": 203,
+      "name": "Kiné & Soins Nord",
+      "phone": "+212 663 19 54 27",
+      "address": "Centre-ville & Malabata, Tanger",
+      "city": "Tanger",
+      "service_area": "Tanger et environs",
+      "description": "Kinésithérapie respiratoire et motrice à domicile, rééducation post-traumatique et soins infirmiers généraux."
+    },
+    {
+      "id": 204,
+      "name": "Assistance Médicale Menara",
+      "phone": "+212 664 72 31 08",
+      "address": "Guéliz & Hivernage, Marrakech",
+      "city": "Marrakech",
+      "service_area": "Marrakech",
+      "description": "Garde malade qualifiée, suivi post-hospitalisation, perfusion à domicile et prélèvements sanguins en coordination avec les laboratoires."
+    },
+    {
+      "id": 205,
+      "name": "Saïss Soins à Domicile",
+      "phone": "+212 665 34 69 11",
+      "address": "Ville Nouvelle, Fès",
+      "city": "Fès",
+      "service_area": "Fès et Meknès",
+      "description": "Soins infirmiers courants et techniques, changement de sondes, injections sous-cutanées/intramusculaires et suivi diabétique à domicile."
+    }
+  ],
+  "services": [
+    {
+      "id": 1,
+      "provider_id": 4,
+      "name": "Consultation Cardiologie + ECG",
+      "description": "Examen cardiologique complet avec électrocardiogramme au repos.",
+      "price": 400,
+      "type": "doctor"
+    },
+    {
+      "id": 2,
+      "provider_id": 6,
+      "name": "Consultation Médecine Générale",
+      "description": "Bilan général, renouvellement d'ordonnance et suivi médical.",
+      "price": 200,
+      "type": "doctor"
+    },
+    {
+      "id": 3,
+      "provider_id": 3,
+      "name": "Consultation Dermatologie",
+      "description": "Diagnostic des affections cutanées et dermatoscopie.",
+      "price": 300,
+      "type": "doctor"
+    },
+    {
+      "id": 4,
+      "provider_id": 5,
+      "name": "Consultation Pédiatrie & Vaccination",
+      "description": "Suivi de croissance du nourrisson et carnet vaccinal.",
+      "price": 300,
+      "type": "doctor"
+    },
+    {
+      "id": 5,
+      "provider_id": 201,
+      "name": "Pansement post-opératoire à domicile",
+      "description": "Nettoyage stérile, désinfection et renouvellement de pansement chirurgical.",
+      "price": 250,
+      "type": "homecare"
+    },
+    {
+      "id": 6,
+      "provider_id": 201,
+      "name": "Injection intramusculaire / intraveineuse",
+      "description": "Administration d'injections prescrites par un infirmier diplômé.",
+      "price": 150,
+      "type": "homecare"
+    },
+    {
+      "id": 7,
+      "provider_id": 202,
+      "name": "Perfusion & surveillance à domicile",
+      "description": "Pose de perfusion hydratante ou médicamenteuse avec suivi des constantes.",
+      "price": 350,
+      "type": "homecare"
+    },
+    {
+      "id": 8,
+      "provider_id": 203,
+      "name": "Séance de kinésithérapie à domicile",
+      "description": "Rééducation fonctionnelle, motrice ou respiratoire de 45 minutes.",
+      "price": 300,
+      "type": "homecare"
+    },
+    {
+      "id": 9,
+      "provider_id": 101,
+      "name": "Numération Formule Sanguine (NFS / CBC)",
+      "description": "Analyse complète des globules rouges, globules blancs et plaquettes.",
+      "price": 120,
+      "type": "lab"
+    },
+    {
+      "id": 10,
+      "provider_id": 101,
+      "name": "Bilan Lipidique Complet",
+      "description": "Dosage du cholestérol total, HDL, LDL et triglycérides.",
+      "price": 180,
+      "type": "lab"
+    },
+    {
+      "id": 11,
+      "provider_id": 102,
+      "name": "Glycémie à jeun & HbA1c",
+      "description": "Dépistage et suivi équilibré du diabète sur 3 mois.",
+      "price": 220,
+      "type": "lab"
+    },
+    {
+      "id": 12,
+      "provider_id": 102,
+      "name": "Bilan Thyroïdien (TSH, T3, T4)",
+      "description": "Évaluation complète de la fonction thyroïdienne.",
+      "price": 380,
+      "type": "lab"
+    },
+    {
+      "id": 13,
+      "provider_id": 103,
+      "name": "Dosage Vitamine D (25-OH)",
+      "description": "Mesure du taux de vitamine D pour dépister les carences.",
+      "price": 260,
+      "type": "lab"
+    }
+  ],
+  "users": [
+    {
+      "id": 1000,
+      "name": "Admin RendezMed",
+      "email": "admin@rendezmed.com",
+      "phone": "+212 522 00 00 01",
+      "address": "Casablanca, Maroc",
+      "role": { "id": 1, "name": "admin" }
+    },
+    {
+      "id": 4,
+      "name": "Dr. Youssef Benali",
+      "email": "doctor@rendezmed.com",
+      "phone": "+212 522 25 63 90",
+      "address": "24 Rue Jean Jaurès, Gautier, Casablanca",
+      "role": { "id": 2, "name": "doctor" }
+    },
+    {
+      "id": 301,
+      "name": "Amine El Mansouri",
+      "email": "patient@rendezmed.com",
+      "phone": "+212 661 12 34 56",
+      "address": "15 Rue Sebta, Maârif, Casablanca",
+      "role": { "id": 3, "name": "patient" }
+    },
+    {
+      "id": 201,
+      "name": "SantéDomicile Maroc",
+      "email": "homecare@rendezmed.com",
+      "phone": "+212 661 45 78 90",
+      "address": "Quartier Maârif, Casablanca",
+      "role": { "id": 4, "name": "homecare" }
+    },
+    {
+      "id": 101,
+      "name": "Laboratoire Central d'Analyses Anfa",
+      "email": "lab@rendezmed.com",
+      "phone": "+212 522 27 40 15",
+      "address": "78 Boulevard d'Anfa, Casablanca",
+      "role": { "id": 5, "name": "laboratory" }
+    },
+    {
+      "id": 302,
+      "name": "Fatima Zahra Ouali",
+      "email": "fatima@example.com",
+      "phone": "+212 662 98 76 54",
+      "address": "Agdal, Rabat",
+      "role": { "id": 3, "name": "patient" }
+    },
+    {
+      "id": 1,
+      "name": "Dr. Jihane Aniba",
+      "email": "j.aniba@rendezmed.com",
+      "phone": "+212 522 48 19 20",
+      "address": "42 Boulevard d'Anfa, Casablanca",
+      "role": { "id": 2, "name": "doctor" }
+    }
+  ],
+  "appointments": [
+    {
+      "id": 1,
+      "patient_id": 301,
+      "doctor_id": 4,
+      "appointment_date": "2026-12-10",
+      "appointment_time": "10:30:00",
+      "status": "confirmed",
+      "notes": "Bilan cardiologique annuel et contrôle de la tension.",
+      "patient": {
+        "id": 301,
+        "name": "Amine El Mansouri",
+        "email": "patient@rendezmed.com",
+        "phone": "+212 661 12 34 56"
+      },
+      "doctor": {
+        "id": 4,
+        "name": "Youssef Benali",
+        "address": "24 Rue Jean Jaurès, Gautier, Casablanca",
+        "phone": "+212 522 25 63 90",
+        "doctor_profile": {
+          "specialty": "Cardiologue",
+          "bio": "Cardiologue interventionnel et échocardiographiste.",
+          "consultation_fee": 400,
+          "available_from": "08:30:00",
+          "available_to": "17:00:00"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "patient_id": 302,
+      "doctor_id": 4,
+      "appointment_date": "2026-12-12",
+      "appointment_time": "14:00:00",
+      "status": "pending",
+      "notes": "Palpitations occasionnelles lors d'efforts modérés.",
+      "patient": {
+        "id": 302,
+        "name": "Fatima Zahra Ouali",
+        "email": "fatima@example.com",
+        "phone": "+212 662 98 76 54"
+      },
+      "doctor": {
+        "id": 4,
+        "name": "Youssef Benali",
+        "address": "24 Rue Jean Jaurès, Gautier, Casablanca",
+        "phone": "+212 522 25 63 90",
+        "doctor_profile": {
+          "specialty": "Cardiologue",
+          "bio": "Cardiologue interventionnel et échocardiographiste.",
+          "consultation_fee": 400,
+          "available_from": "08:30:00",
+          "available_to": "17:00:00"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "patient_id": 301,
+      "doctor_id": 3,
+      "appointment_date": "2026-12-15",
+      "appointment_time": "11:00:00",
+      "status": "pending",
+      "notes": "Consultation dermatologique de contrôle.",
+      "patient": {
+        "id": 301,
+        "name": "Amine El Mansouri",
+        "email": "patient@rendezmed.com",
+        "phone": "+212 661 12 34 56"
+      },
+      "doctor": {
+        "id": 3,
+        "name": "Khadija Lazrak",
+        "address": "105 Boulevard Massira Al Khadra, Maârif, Casablanca",
+        "phone": "+212 522 39 81 04",
+        "doctor_profile": {
+          "specialty": "Dermatologue",
+          "bio": "Dermatologue et vénérologue diplômée.",
+          "consultation_fee": 300,
+          "available_from": "09:00:00",
+          "available_to": "18:00:00"
+        }
+      }
+    }
+  ],
+  "homecare_requests": [
+    {
+      "id": 1,
+      "patient_id": 301,
+      "provider_id": 201,
+      "service_id": 5,
+      "address": "15 Rue Sebta, Maârif, Casablanca",
+      "requested_date": "2026-12-11",
+      "requested_time": "09:30:00",
+      "status": "pending",
+      "notes": "Renouvellement de pansement après chirurgie mineure.",
+      "patient": {
+        "id": 301,
+        "name": "Amine El Mansouri",
+        "email": "patient@rendezmed.com",
+        "phone": "+212 661 12 34 56"
+      },
+      "provider": {
+        "id": 201,
+        "name": "SantéDomicile Maroc"
+      },
+      "service": {
+        "id": 5,
+        "name": "Pansement post-opératoire à domicile",
+        "price": 250
+      }
+    },
+    {
+      "id": 2,
+      "patient_id": 302,
+      "provider_id": 201,
+      "service_id": 6,
+      "address": "22 Avenue de France, Agdal, Rabat",
+      "requested_date": "2026-12-09",
+      "requested_time": "16:00:00",
+      "status": "completed",
+      "notes": "Injection prescrite par le médecin traitant.",
+      "patient": {
+        "id": 302,
+        "name": "Fatima Zahra Ouali",
+        "email": "fatima@example.com",
+        "phone": "+212 662 98 76 54"
+      },
+      "provider": {
+        "id": 201,
+        "name": "SantéDomicile Maroc"
+      },
+      "service": {
+        "id": 6,
+        "name": "Injection intramusculaire / intraveineuse",
+        "price": 150
+      }
+    }
+  ],
+  "lab_requests": [
+    {
+      "id": 1,
+      "patient_id": 301,
+      "lab_id": 101,
+      "requested_date": "2026-12-10",
+      "status": "confirmed",
+      "notes": "Prélèvement à jeun prévu le matin.",
+      "patient": {
+        "id": 301,
+        "name": "Amine El Mansouri",
+        "email": "patient@rendezmed.com",
+        "phone": "+212 661 12 34 56"
+      },
+      "lab": {
+        "id": 101,
+        "name": "Laboratoire Central d'Analyses Anfa"
+      },
+      "tests": [
+        {
+          "id": 1,
+          "service_id": 9,
+          "price_at_time": 120,
+          "service": { "id": 9, "name": "Numération Formule Sanguine (NFS / CBC)" }
+        },
+        {
+          "id": 2,
+          "service_id": 10,
+          "price_at_time": 180,
+          "service": { "id": 10, "name": "Bilan Lipidique Complet" }
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "patient_id": 302,
+      "lab_id": 101,
+      "requested_date": "2026-12-08",
+      "status": "results_ready",
+      "notes": "Suivi thyroïdien semestriel.",
+      "patient": {
+        "id": 302,
+        "name": "Fatima Zahra Ouali",
+        "email": "fatima@example.com",
+        "phone": "+212 662 98 76 54"
+      },
+      "lab": {
+        "id": 101,
+        "name": "Laboratoire Central d'Analyses Anfa"
+      },
+      "tests": [
+        {
+          "id": 3,
+          "service_id": 12,
+          "price_at_time": 380,
+          "service": { "id": 12, "name": "Bilan Thyroïdien (TSH, T3, T4)" }
+        }
+      ]
+    }
+  ],
+  "profiles": {
+    "doctor": {
+      "specialty": "Cardiologue",
+      "bio": "Cardiologue interventionnel et échocardiographiste. Bilan cardiaque complet, ECG, Holter tensionnel et suivi de l'hypertension artérielle.",
+      "consultation_fee": 400,
+      "available_from": "08:30",
+      "available_to": "17:00"
+    },
+    "homecare": {
+      "provider_name": "SantéDomicile Maroc",
+      "service_area": "Casablanca et Mohammedia",
+      "description": "Équipe d'infirmiers diplômés d'État disponibles 7j/7 pour pansements post-opératoires, injections, perfusions et surveillance médicale à domicile."
+    },
+    "laboratory": {
+      "lab_name": "Laboratoire Central d'Analyses Anfa",
+      "description": "Laboratoire de biologie médicale accrédité : biochimie, hématologie, hormonologie, sérologie et prélèvements à domicile avec résultats en ligne en 24h."
+    }
+  }
+}
